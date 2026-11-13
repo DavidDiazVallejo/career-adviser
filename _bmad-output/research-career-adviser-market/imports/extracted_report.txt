@@ -1,0 +1,2340 @@
+AI Career Advisers & Living Path Planners: Market Research
+
+AI Career Advisers & Living Path Planners:
+Market Research
+​Nov 13, 2026
+
+·
+
+​@Alfredo
+
+1. Executive summary and verdict
+Verdict: yes, with a caveat. The whitespace is real, but it lies in the combination of the
+four pillars, not in any one of them. No tool found does all four things. None keeps a
+persistent far target, shows only the next 1–3 steps, recalculates after each step or life
+change, scores varied step types on gap closed versus cost, adds a labeled wildcard on
+every refresh, and keeps the plan local behind an open adapter [52][53][56][62][63][26].
+Each pillar on its own is now partly contested. None is invalidated.
+The four pillars stand as follows:
+GPS model. The "Career GPS" label is crowded. At least four live products use it, and a
+USPTO filing in coaching services is pending [52][53][54][55][69]. None shows
+evidence of event-triggered recalculation. The closest claims (LifeWork, Career
+Breakup) are single-source marketing copy [52][56].
+Broad step catalog. Enterprise platforms offer gigs, mentors, stretch projects and job
+shadows, but only inside one employer [62][19]. Consumer tools offer networking
+advice and portfolio projects [53][55]. No tool found offers conferences, study trips
+or relocation as steps. None scores steps on cost (time, money, effort) [53][62].
+Anti-echo-chamber. Fuel50 markets "wild card" moves (single-source), and Gloat
+ranks growth above fit (single-source) [64][62]. No consumer tool adds a labeled
+wildcard on every refresh. New research shows that LLM career advice narrows the
+options people see [65].
+Open, local-first adapter. Local-first is established for job-application tools [26][27]
+[82][83]. No local-first path planner that learns a user's trade-offs was found [61][68].
+The strongest wedge is to own the long-horizon plan state as a companion to careerops, not as a rival to it. career-ops has about 69k GitHub stars, stores data as local
+markdown, YAML and TSV files, and keeps no far target or multi-step plan [26][48]. The
+planner reads its files and those of tools like JobSpy and Resume-Matcher. It then adds
+what none of them holds: the destination, the 1–3 step window, recalculation history, nonjob steps and the wildcard [26][27][29].
+The main risks are these:
+Incumbents are absorbing career-pathway features fast. Indeed Career Scout now
+markets "personalised career pathways" (single-source) [12].
+
+Page 1 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+Use is tied to job searches, so people may stop once hired [37][36].
+Privacy worries are real but niche [75].
+User demand for "next 1–3 steps" or wildcard steps is not yet confirmed by user
+voices [72][77].
+
+2. Taxonomy and landscape matrix
+No tool in any category keeps a far target and re-plans near-term steps; the closest are
+new "Career GPS" roadmap apps, listed here as "B-roadmap" (between A and B). A =
+resume and application accelerators, B = AI coaches and chat, C = enterprise internal
+mobility, D = open-source developer agents.
+Tool
+
+Category
+
+Core workflow
+
+Pricing (date)
+
+Recent
+update
+(freshness)
+
+Limitation vs
+GPS
+
+Refs
+
+Teal
+
+A
+
+Resume builder,
+
+Free; Teal+
+
+None found
+
+Application
+
+[1][2]
+
+keywords, job
+tracker
+
+about $9/7
+days,
+$28.80/30
+days,
+$78.30/90
+days
+(accessed
+2026-11-13);
+conflicting
+$13/$29/$79
+(2026-09-17)
+
+≤6 months
+
+tracker; no goal
+or path feature
+found
+
+Careerflow
+
+A
+
+ATS resume,
+job-fit, Kanban
+tracker,
+LinkedIn
+optimizer
+
+Premium
+$23.99/mo or
+$8.99/wk; Plus
+$44.99/mo
+(Oct 2026,
+secondary)
+
+Claims more
+than 1M users
+(company
+claim, singlesource)
+
+No career
+roadmap
+documented
+
+[3][2]
+
+Huntr
+
+A
+
+Tracker,
+tailoring,
+autofill, job
+metrics
+
+Free; Pro
+$40/mo,
+$90/qtr, $160/6
+mo (accessed
+2026-11-13)
+
+None found
+≤6 months
+
+Steps are job
+applications
+only
+
+[4]
+
+Kickresume
+
+A
+
+Resume builder;
+Career Map
+
+Free; $24/mo,
+$54/qtr, $96/yr
+(accessed
+2026-11-13)
+
+"23 new
+features" in
+2026, not
+listed
+
+Career Map is a
+one-off scan;
+re-planning not
+shown
+
+[5][6]
+
+Page 2 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+Tool
+
+Category
+
+Core workflow
+
+Pricing (date)
+
+Recent
+update
+(freshness)
+
+Limitation vs
+GPS
+
+Refs
+
+Rezi
+
+A
+
+Resume, Rezi
+Score, AI
+interview
+
+Free; Pro
+$29/mo;
+Lifetime $149;
+Enterprise
+$99/mo per
+200 users
+(accessed
+2026-11-13)
+
+None found
+≤6 months
+
+No path feature
+
+[7]
+
+LinkedIn
+
+B
+
+AI job search;
+Premium job
+match; Career
+Journey
+learning plan
+
+No current
+Premium price
+found
+
+Classic
+search being
+retired from
+Sept 2026 [9];
+Career
+
+Plan generated
+once; ties back
+to its own
+listings
+
+[8][9]
+[10]
+
+Journey May
+2025 (stale)
+[8]
+Indeed Career
+Scout
+
+B
+
+Chat job search,
+"personalised
+career
+pathways",
+tracking
+
+No pricing
+found
+
+UK launch
+2026-07-21
+
+Pathways
+single-source;
+re-planning not
+shown; routes
+to Indeed
+listings
+
+[11]
+[12]
+
+Rocky.ai
+
+B
+
+White-label AI
+coaching for
+coaches and
+HR; roleplays,
+selfassessments
+
+Business $49–
+$399/mo plus
+seats
+(undated, ©
+2026)
+
+None found
+
+No careerplanning
+features
+described
+
+[14]
+
+Final Round AI
+
+B
+
+Interview
+copilot; autoapply
+
+No 2026
+pricing found
+
+Last known
+round: $6.88M
+seed, Feb
+2025 (stale)
+
+Interview help
+only; no plan
+
+[15]
+[70]
+
+Ladders
+
+B
+
+Apply4Me, AI
+job search,
+resume review
+
+Premium
+$49.97/mo
+down to
+$24.97/mo
+(accessed
+2026-11-13)
+
+None found
+
+No plan or
+roadmap
+
+[13]
+
+Modern
+Compass
+
+B
+
+Assessments,
+values, goals;
+coach
+remembers
+profile
+
+Free; $5.99 kit;
+$119/yr (202609-17)
+
+None found
+
+Memory in chat,
+not a plan that
+recalculates
+(single-source)
+
+[2]
+
+Page 3 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+Tool
+
+Category
+
+Core workflow
+
+Pricing (date)
+
+Recent
+update
+(freshness)
+
+Limitation vs
+GPS
+
+Refs
+
+CareerVillage
+Coach
+
+B
+
+Guided
+activities,
+"paths to
+investigate"
+
+Free
+
+None found
+
+No formal
+roadmap or
+plan revision
+
+[2]
+[60]
+
+ChatGPT
+(baseline)
+
+B
+
+General chat;
+drafts
+checklists
+
+Go $8/mo;
+Plus $20/mo
+(2026-09-17)
+
+n/a
+
+No plan
+tracking;
+memory
+optional
+
+[2]
+
+Google Career
+Dreamer
+
+B
+
+Career identity
+statement, path
+exploration,
+transferable
+skills
+
+Free
+experiment,
+US only
+
+Launched
+2025-02-19
+(stale); no
+2026 update
+found
+
+No plan
+building, no
+recalculation
+
+[43]
+[44]
+
+LifeWork
+
+Broadmap
+
+"Career GPS";
+"adaptive next
+steps"; "living
+profile"
+
+Not found
+
+Undated (©
+2026)
+
+How it
+recalculates is
+never explained
+(single-source)
+
+[52]
+
+careergps.online
+
+Broadmap
+
+One next step a
+week (free); 90day and 3-year
+reports
+
+$14.99 per
+report; $69
+per session
+(accessed
+2026-11-13)
+
+v2.4 alpha
+
+Static one-off
+report
+
+[53]
+
+Career Breakup
+(Path AI)
+
+Broadmap
+
+Transition
+roadmap,
+phases unlock
+gradually,
+weekly voice
+check-ins
+
+Not found
+
+v1.7, 2026-0703
+
+Job-search
+steps only;
+recompute not
+stated (singlesource)
+
+[56]
+
+SmartRolePath
+
+Broadmap
+
+Phased action
+steps, salary
+data
+
+Pro $14.95/mo
+(about Jul
+2026)
+
+Launched
+about Jul
+2026
+
+Static roadmap
+generator
+
+[58]
+
+Gloat
+
+C
+
+Agentic HR
+platform
+(Loomra), talent
+marketplace
+agents
+
+Enterprise
+only, not
+public
+
+Launch 202603-31 (stale);
+~20% layoffs
+reported
+2026-03-02
+
+Internal
+opportunities
+only; serves
+employer goals
+
+[17]
+[18]
+[62]
+
+Fuel50
+
+C
+
+Career Advisor
+Agent in Teams;
+gigs, mentors,
+Journeys
+
+Enterprise
+only, not
+public
+
+Agent 202605-13;
+acquisition by
+Phoenix
+Education
+agreed 202609-17
+
+Employer
+catalog and
+frameworks
+only
+
+[19]
+[20]
+
+Page 4 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+Tool
+
+Category
+
+Core workflow
+
+Pricing (date)
+
+Recent
+update
+(freshness)
+
+Limitation vs
+GPS
+
+Refs
+
+Eightfold
+
+C
+
+Talent Agents
+2.0 (hiring side);
+Career Hub
+
+Enterprise
+only
+
+Talent Agents
+2.0, 2026-0715; Career
+Hub 2021
+(stale)
+
+No 2026
+internalmobility update
+found
+
+[21]
+[22]
+
+Workday
+
+C
+
+Talent Mobility
+Agent; Career
+Hub;
+Opportunity
+Marketplace
+
+Enterprise
+only
+
+2026-10-09
+(secondary
+blog)
+
+Matches open
+roles; the
+company must
+approve
+
+[23]
+
+SAP
+SuccessFactors
+
+C
+
+Career
+Development
+Agent
+
+Enterprise
+only
+
+1H 2026
+release, April
+2026 (stale)
+
+Details not
+retrieved
+
+[24]
+
+career-ops
+
+D
+
+Skill for AI
+coding CLIs:
+evaluate, tailor
+CV, scan
+portals, track
+
+Free, MIT
+
+69.1k stars
+(2026-11-13)
+
+No far target or
+multi-step plan
+
+[26]
+[48]
+
+ResumeMatcher
+
+D
+
+Tailor resume to
+a job
+description; ATS
+score in code
+
+Free, Apache2.0
+
+28.9k stars
+
+Single-job
+tailoring only
+
+[27]
+
+AIHawk
+
+D
+
+Now a stealthbrowser MCP
+server
+
+Free, AGPL-3.0
+
+30.3k stars;
+appears to
+have pivoted
+
+No planning
+
+[28]
+
+JobSpy
+
+D
+
+Multi-board job
+scraper to CSV
+or JSONL
+
+Free, MIT
+
+4.6k stars
+
+Data source
+only
+
+[29]
+
+Official pricing pages are undated and were read on 2026-11-13, so they count as current;
+Toolworthy prices were checked 2026-09-17, also inside the 3-month window. No
+Category C vendor publishes prices [17][19], and GitHub last-commit dates are unverified
+[26].
+
+3. Feature teardown vs the GPS model
+No pillar is invalidated, and no source shows a tool that fully delivers any single pillar.
+Category A has no planning. Category B plans once. Category C plans dynamically but
+inside one employer's walls. Category D is local but plans nothing.
+
+Page 5 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+Pillar
+
+Closest tools
+
+What they do
+
+What is
+missing
+
+Verdict
+
+1. GPS model:
+far target, 1–3
+near-term
+steps,
+recalculates
+after each
+step or life
+change
+
+LifeWork [52];
+Career Breakup
+[56];
+careergps.online
+[53]; Grug [54];
+Gap2Skill [55];
+Fuel50 nudges [19];
+Copilot Career
+Coach [59];
+AdaptJobRec [33]
+
+"Adaptive next
+steps" (claim
+only); phases
+that unlock;
+one next step a
+week; weekly
+goals;
+proactive
+nudges inside
+one employer;
+chat-only
+weekly goals
+with no stored
+data;
+replanning
+within a single
+query
+
+Evidence of a
+recompute
+triggered by
+progress or life
+events;
+persistent
+destination
+plus a limited
+step window
+
+Partially
+contested.
+The "GPS"
+framing is
+crowded. The
+mechanism is
+still open.
+LifeWork and
+Career
+Breakup are
+single-source.
+
+2. Broad step
+catalog scored
+on gap closed
+vs cost
+
+Gloat [62]; Fuel50
+[19][64];
+careergps.online
+[53]; Gap2Skill [55];
+Traecta [57];
+Microsoft People
+agent [79];
+PathWise
+framework [80]
+
+Gigs, stretch
+projects,
+mentors, job
+shadows
+(internal only);
+networking
+playbook;
+portfolio
+projects;
+courses;
+colleague
+finder; a
+written
+framework
+(not a tool)
+
+Conferences
+or events,
+study trips,
+relocation as
+steps; scoring
+on time, money
+and effort
+
+Partially
+contested.
+Varied step
+types exist
+only inside
+employers.
+Cost-aware
+scoring is
+open.
+
+Page 6 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+Pillar
+
+Closest tools
+
+What they do
+
+What is
+missing
+
+Verdict
+
+3. Anti-echochamber: 2 fit
+steps + 1
+labeled
+wildcard
+
+Fuel50 "wild card"
+moves [64]; Gloat
+growth weighting
+[62]; Career
+Dreamer adjacent
+paths [44];
+Poojasri06/careergps what-if [61]
+
+Non-linear
+moves in
+marketing
+copy; growth
+ranked above
+fit; switchcareer
+simulation
+triggered by
+the user
+
+A fixed 2+1 slot
+on every
+refresh; a
+wildcard label
+shown to the
+user; consumer
+scope
+
+Partially
+contested in
+enterprise
+(both claims
+singlesource).
+Open for
+consumers
+and
+individuals.
+
+4. Open
+adapter, localfirst, singleuser, learns
+trade-offs
+
+career-ops [26];
+Resume-Matcher
+[27]; CareerPulse
+and other selfhosted job tools [82]
+[83]; Career
+Dreamer browser
+storage [44];
+CareerMind on
+Ollama [68]; Gloat
+preference learning
+[62]
+
+Local files and
+BYO LLM for
+applications;
+client-side
+storage; offline
+one-shot
+roadmap;
+enterprise
+learning from
+preferences
+
+A local path
+planner; an
+open plan or
+profile format;
+learning
+personal tradeoff weights
+
+Partially
+contested for
+local-first job
+tools. Open
+for planning
+and trade-off
+learning.
+
+These are the explicit absence-of-evidence statements:
+No tool found recalculates near-term steps after each completed step, with evidence
+beyond marketing copy [52][56][2].
+No tool found recommends specific conferences, events, study trips or relocation as
+plan steps [53][55][44].
+No tool found shows per-step cost (time, money, effort) against gap closed [53][62].
+No consumer tool found adds a labeled wildcard or stretch step on each refresh [52]
+[53][54][55][56][57][58][60].
+No consumer planning tool found offers an open adapter or plugin interface, or
+exports a user-owned plan format.
+No consumer tool found learns a user's personal trade-off weights from steps they
+accept or reject.
+No open-source career path planner was found [26][27][28][29]. Confidence is lower
+here because a GitHub-wide search was blocked.
+
+Page 7 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+No 2025–2026 paper found models non-job steps or exploratory career-path
+recommendations [33][34].
+Absence in a limited search is not proof. Help centers and changelogs for Teal, Careerflow,
+Jobright, Kickresume, Final Round, Sprout, Coursera and LinkedIn were not opened.
+
+4. User sentiment and failure modes
+Low-star reviews are mostly about billing and trust, not advice quality, and users treat
+these tools as utilities rather than guidance. No user source was found asking for a "next
+1–3 steps" view or a wildcard step, so both remain hypotheses. Reddit could not be
+fetched directly; Reddit-based points come from one aggregator.
+
+Sentiment themes
+Sentiment sources fall within 12 months unless marked stale.
+Theme
+
+What the evidence says
+
+Independent
+sources
+
+Refs
+
+Billing, refunds and
+cancellation erode trust
+
+Final Round AI has a 2.8/5
+Trustpilot score from about
+280 reviews and about 16
+dated 1★ billing complaints
+(Feb–Jul 2026). Jobscan
+has three 1★ billing or
+cancel complaints (Jul–Sep
+2026). Someone published
+a guide on cancelling
+Kickresume (2026).
+
+3
+
+[70][71]
+[81]
+
+Output is generic,
+shallow or misreads
+domain terms
+
+Final Round AI is "slow,
+generic". Jobscan
+"misinterprets professional
+terms" (Oct 2026). Users
+on aggregated Reddit see
+Careerflow as "breadth
+over depth". AI "tends
+toward the average, safe
+answer". Employers reject
+unpersonalized AI resumes
+(Mar 2025, stale).
+
+4 in-window + 1 stale
+
+[70][71]
+[72][77]
+[76]
+
+Page 8 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+Theme
+
+What the evidence says
+
+Independent
+sources
+
+Refs
+
+The "AI vs AI" arms race
+makes mass applying a
+weak value
+
+8% of US seekers call AI
+hiring fair. 41% admit to
+prompt injection.
+Applications per job rose
+from about 115 to 244
+(2022–2025). Applications
+per applicant are up 30%.
+Greenhouse's CEO calls it
+a "doom loop" (snippet
+only).
+
+4
+
+[73][74]
+[10][85]
+
+People feel they write for
+algorithms
+
+Over 60% feel they write
+resumes for algorithms
+rather than people (May
+2026).
+
+1 (single-source)
+
+[75]
+
+Privacy pain is latent, not
+loud
+
+8 of 9 platforms "sell" data
+under the CCPA. Yet 50%+
+are at least somewhat
+comfortable with their data
+training AI. 87% want
+employer AI transparency.
+
+2
+
+[75][73]
+
+DIY systems for tracking,
+not for planning
+
+n8n Notion+GPT
+workflows, Gumroad
+tracker templates and
+prompt vaults.
+Spreadsheets remain the
+baseline. All evidence is
+supply-side.
+
+3
+
+[78][86]
+[72]
+
+Stated want for careerchange pathways
+
+71% say a tool showing
+career paths from their
+skills would help. Only 15%
+have used a coach. (Indeed
+survey; the incumbent has
+an interest.) 57% of Gen Z
+are considering a change
+(Aug 2025, stale).
+
+1 in-window (singlesource) + 1 stale
+
+[12][84]
+
+Page 9 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+Theme
+
+What the evidence says
+
+Independent
+sources
+
+Refs
+
+Echo chamber in LLM
+career advice
+
+Across 11 LLMs, trades are
+about 40% of openings but
+about 6% of surfaced jobs.
+Low-income profiles get
+degree-level guidance
+8.3% of the time vs 73.4%
+for wealthy profiles. This is
+research, not user voice.
+
+1 (research)
+
+[65]
+
+Two absences matter: no dated user statement was found asking for "next 1–3 steps",
+recalculating plans, relocation guidance or wildcard steps [72][77], and no direct user
+quotes on sycophantic or hallucinated career chatbots were found.
+
+Past failures
+Company
+
+What happened
+
+Date
+
+Lesson
+
+Refs
+
+Fuel50
+
+Agreed to be
+acquired by
+Phoenix Education
+
+2026-09-17
+
+The category is
+consolidating
+
+[20]
+
+Gloat
+
+About 20% layoffs
+reported; some
+customers did not
+renew; pivot to
+agents
+
+2026-03-02
+(company disputes
+the number)
+
+Standalone talent
+marketplaces are
+under pressure
+
+[18]
+
+Pathrise
+
+Assets bought by
+Springshare;
+mentorship
+program ended
+
+2025-10-21
+
+High-touch
+consumer coaching
+ended up inside a
+B2B university
+product
+
+[37]
+
+CareerBuilder +
+Monster
+
+Chapter 11; core
+businesses sold;
+cited hiring
+slowdown and AI
+competition
+
+Mid-2025 (from
+headlines)
+
+Even incumbents
+tied to hiring
+volume failed
+
+[39]
+[40]
+
+Page 10 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+Company
+
+What happened
+
+Date
+
+Lesson
+
+Refs
+
+Guild
+
+Layoffs of 12%
+(May 2023) and
+about 25% (May
+2024); Macy's
+ended its
+partnership Jan
+2025
+
+2023–2025
+
+Employer-paid
+career and
+education benefits
+are fragile
+
+[25]
+
+Hired
+
+Board failed to sell;
+restructuring
+adviser brought in
+to wind down
+
+Unverified
+(believed mid2024)
+
+Marketplaces that
+depend on hiring
+volume die in a
+slowdown
+
+[35]
+
+Triplebyte
+
+Assessment
+product sold to
+Karat; candidate
+network wound
+down
+
+2023-03-16 / 202303-31
+
+B2B buyers valued
+the IP; the
+candidate network
+had no value to
+them
+
+[36]
+
+Shapr
+
+Reportedly
+acquired, then
+closed
+
+2023 (dates
+inconsistent; single
+low-quality
+source)
+
+Social career apps
+faded
+
+[38]
+
+Structural pitfalls
+1. Episodic use. No public retention figures exist for career tools. The failures above,
+though, all tracked hiring volume [35][36][37]. Weekly and quarterly billing (Teal,
+Careerflow, Huntr) shows that vendors price for a short search, not a career [1][3][4].
+2. Incumbent absorption. Indeed Career Scout (US Sept 2025, UK Jul 2026) [11][12] and
+Google Career Dreamer [43] already suggest pathways. Indeed cites 645M job-seeker
+profiles [16]. LinkedIn's Premium AI job-seeker coach dates to 2023 [42]. OpenAI
+announced a Jobs Platform for mid-2026 [45]. A "ChatGPT Jobs" section was
+reportedly seen in testing (single-source, competitor blog) [46]. No launch of either
+was confirmed.
+3. No revenue model. A free local tool avoids server costs. It still needs a path to
+sustainability [50][51].
+4. Generic advice. Plain LLM chat already gives career advice. The edge must be plan
+state and integrations, not the quality of the advice [77][2].
+
+Page 11 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+5. Name confusion. "Career GPS" is used by at least four live products. A USPTO
+"CAREERGPS" filing in Class 41 coaching services is pending (filed 2026-05-14) [69].
+This is not legal advice.
+6. Cold start. career-ops itself warns that "first evaluations won't be great" and that
+skills may be hallucinated [26].
+
+5. Technical architectures and open source
+Use an occupation and skills graph for path search toward the far target, and the LLM
+to read the CV, explain steps and trigger replanning. This mirrors AdaptJobRec for a
+single user [33], and both O*NET and ESCO can ship offline [30][31].
+
+Wrappers vs ontologies
+There are two camps:
+Enterprise and research systems put a skills graph under the LLM. Fuel50 uses
+"expert-designed skills and career models … rather than speculative AI", with GenAI
+only as the interface [19]. Gloat's Loomra combines a knowledge graph, skills
+inference and trajectory modeling (stale release) [17].
+Open-source tools are mostly prompt-driven. career-ops scores by "holistic
+judgement … rather than an arithmetic formula" and names no taxonomy [26].
+Resume-Matcher keeps its ATS score deterministic, in code [27].
+Research favors the structured approach for path prediction:
+AdaptJobRec (Walmart, AAAI 2026) pairs an LLM planner that replans with shortestpath search over a knowledge graph of 1.6M nodes and 83M edges. It reached a
+12.82% hit rate vs 8.12% for a frequency baseline, and cut conversation rounds from
+7.1 to 3.3 [33].
+STEP's survey reports that most benchmarks use ESCO. In one reproduction study, a
+fine-tuned LLM underperformed MLP and BiLSTM models [34].
+Neither paper models non-job steps or diversity [33][34]. No source showed that a named
+commercial consumer tool is a "thin GPT wrapper"; that remains an inference.
+
+Page 12 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+Ontology licensing
+Ontology
+
+License
+
+Offline / local use
+
+Notes
+
+Ref
+
+O*NET 31.0
+Database
+
+CC BY 4.0 (not
+public domain)
+
+Yes, downloadable
+
+Attribution must name
+"O*NET 31.0 Database"
+and USDOL/ETA and
+note any changes;
+trademark rules apply.
+Career Exploration
+Tools have a separate
+license. Site updated
+2026-10-06.
+
+[30]
+
+ESCO
+
+API under
+EUPL 1.2
+
+Yes, the ESCO Local API
+runs on your own
+machine
+
+The data-download
+license and current
+version were not
+confirmed
+
+[31]
+
+Lightcast
+Open Skills
+
+Free API
+access; terms
+not stated
+
+No, online API
+
+More than 33,000 skills
+and 75,000 titles;
+"limited skillextraction"; rate limits
+and commercial terms
+not stated
+
+[32]
+
+Lightcast's free tier is an online API with unclear terms, which conflicts with offline-first
+[32]. No vendor confirmed which ontology it uses; Fuel50 and Gloat cite their own
+proprietary models [19][17].
+
+Open-source repos
+Repo
+
+Stars /
+license
+
+Function
+
+Storage
+
+Adapter fit
+
+Ref
+
+santifer/career-ops
+
+69.1k / MIT
+
+Skill for AI
+
+Local markdown, YAML,
+
+High: plain
+
+[26]
+
+(+
+trademark
+policy)
+
+coding CLIs: A–
+H evaluation,
+ATS PDFs,
+portal scans,
+tracking
+
+TSV ( cv.md ,
+
+files and an
+
+[48]
+
+data/applications.md );
+
+AGENTS.md
+
+no SQLite
+
+skill layout
+
+feder-
+
+30.3k /
+
+Now a stealth-
+
+n/a
+
+Low: AGPL,
+
+cr/Jobs_Applier_AI_Agent_AIHawk
+
+AGPL-3.0
+
+browser MCP
+server
+
+[28]
+
+and the
+project has
+pivoted
+
+Page 13 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+Repo
+
+Stars /
+license
+
+Function
+
+Storage
+
+Adapter fit
+
+Ref
+
+srbhr/Resume-Matcher
+
+28.9k /
+
+Tailor resume
+
+SQLite by default; Postgres
+
+High: SQLite
+
+[27]
+
+Apache-2.0
+
+to a job
+description;
+ATS score in
+code
+
+optional
+
+can be read
+directly
+
+4.6k / MIT
+
+Scrapes
+LinkedIn,
+
+pandas to CSV or JSONL
+
+High: natural
+feed into a
+
+speedyapply/JobSpy
+
+Indeed,
+Glassdoor and
+others
+Poojasri06/career-gps
+
+1 star / not
+stated
+
+Streamlit whatif simulation of
+skill gaps
+
+[29]
+
+local SQLite
+store
+No persistence
+
+Demo only
+
+[61]
+
+Privacy in this category means "local storage plus a BYO LLM": career-ops sends data
+"directly to the AI provider you choose", and local models via Ollama are optional [26]. A
+planner can only claim stronger privacy if it defaults to a local model. Last-commit dates
+for all repos are unverified because the GitHub API was blocked [26].
+
+6. Strategic wedge and differentiation recommendations
+Ship as a plan-state companion to career-ops, lead with cost-scored non-job steps, and
+define the product by its mechanism rather than the "GPS" label.
+1. Lead with the mechanism, not the metaphor. Do not name the product "Career GPS".
+The term is crowded, and a Class 41 filing is pending [69][52][53][54][55]. Define the
+product by three testable behaviors:
+a persistent destination;
+a window that shows only 1–3 steps;
+a recompute when a step is completed or life changes.
+Publish a visible recalculation log. No competitor shows that today [52][56].
+2. Ship as a plan-state companion to career-ops. career-ops spreads through installed
+CLIs and has about 69k stars [48][49]. Its plain-file data makes a simple adapter surface
+[26]. Add adapters for Resume-Matcher's SQLite store and JobSpy's CSV output [27][29].
+Forks of career-ops show that code alone is no moat [48]. The defensible assets are the
+plan format, the brand and the community.
+3. Make the cost-scored, non-job step catalog the signature feature. This is the clearest
+open gap: no tool found scores events, study trips, relocation or named networking
+targets against time, money and effort [53][62]. It also fits the evidence: referrals and
+
+Page 14 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+networking outperform mass applying [77], and the application arms race is devaluing
+"apply faster" [73][74]. Use O*NET or the ESCO Local API offline for gap measurement
+[30][31].
+4. Keep the wildcard, but frame it carefully. The research case is good. LLM advice
+narrows options [65]. Recommendations based on skills helped mismatched jobseekers in
+an RCT [67]. A serendipity-aligned LLM recommender improved both hit rate and
+serendipity, but in movies and books, not careers [66]. Do not claim "nobody recommends
+stretch moves", because Fuel50 and Gloat already market growth moves [64][62]. The
+difference is a guaranteed 2+1 slot with a visible label, for individuals. Validate demand
+through interviews first, because no user voice asked for it [72].
+5. Use privacy as trust copy, not the headline. Privacy pain is latent [75]. Pair "local,
+exportable, nothing sold" with no-lock-in pricing. Billing and cancellation are the top 1★
+theme [70][71][81].
+6. Answer episodic use by design. Recalculate after a hire instead of ending the session.
+This turns a job-search tool into a career tool. It is an untested hypothesis drawn from the
+failure pattern [37][35].
+7. Monetize like local-first precedents, if at all. Keep the core free. Sell optional sync,
+backup or "publish my plan", or a supporter license. Obsidian follows this model [50], and
+Home Assistant funds its foundation from optional subscriptions [51]. Rezi's $149 lifetime
+plan shows that one-time pricing already works in this market [7].
+8. Target the right market. The target is developers already running local career tools, not
+the $5.34B coaching industry. That figure covers all coaching and comes from a single
+underlying study [41]. Market-share and revenue data for AI career guidance software
+were not found. HR tech overall is about $94B (single-source) [47].
+
+Research limits
+Reddit could not be fetched. Reddit sentiment comes from one aggregator with no
+thread links or dates [72]. Hacker News threads found were outside the window.
+Trustpilot counts were read through a summarizing tool and not checked by hand [70]
+[71].
+Unresearched vendors: Jobscan features, Simplify, LazyApply, Enhancv, Jobright,
+Final Round current pricing, Sprout and Coursera career tools; Degreed, Beamery,
+Phenom, Cornerstone and Retrain.ai; open-resume, OpenAI GPT Store career GPTs
+and the YC directory.
+Single-source claims that challenge the core: LifeWork recalculation and Career
+Breakup unlocking [52][56]; Fuel50 "wild card" [64] and Gloat growth ranking [62];
+Career Dreamer browser storage [44]; Indeed pathways and its 7x/38% results [12];
+
+Page 15 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+Kickresume's "gap-closing plan" [2]; Careerflow's 1M users [3].
+Unverified items: Hired's wind-down date [35] and Shapr's closure date [38]; the
+Australian Career Scout launch date; whether the Fuel50 acquisition has closed [20];
+OpenAI Jobs Platform status [45]; GitHub last-commit dates [26]; the ESCO data
+license [31] and Lightcast terms [32].
+Missing data: no public retention or churn data for career tools; no reputable sizing
+for AI career guidance software; no data on how many career-ops users want a
+planner.
+
+7. Cited sources index
+All 86 sources were accessed on 2026-11-13. Bracketed numbers in the text refer to this
+table; "stale" marks items outside the brief's freshness window.
+#
+
+Source
+
+Published
+
+1
+
+Teal pricing / Teal
+
+Undated
+
+2
+
+Best AI career coach tools / Toolworthy
+
+2026-09-15 (pricing checked 202609-17)
+
+3
+
+Careerflow AI review / Weekday
+
+2026-10-27 (last updated)
+
+4
+
+Huntr pricing / Huntr
+
+Undated
+
+5
+
+Kickresume pricing / Kickresume
+
+Undated
+
+6
+
+Online AI career coach / Kickresume
+
+Undated
+
+7
+
+Rezi pricing / Rezi
+
+Undated
+
+8
+
+LinkedIn adds AI-powered job discovery tools /
+Social Media Today
+
+2025-05-07 (stale)
+
+9
+
+LinkedIn 2026 AI changes / Jobsistant
+
+2026-09-18
+
+10
+
+With job applications up 30%, LinkedIn's new AI
+tool… / Forbes
+
+2026-10-22
+
+11
+
+Indeed introduces Career Scout, Talent Scout…
+/ Business Wire
+
+2025-09-10 (stale)
+
+12
+
+Indeed launches Career Scout to support
+workers seeking career change / Workplace
+Journal
+
+2026-07-21
+
+13
+
+Ladders homepage / Ladders
+
+Undated
+
+Page 16 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+#
+
+Source
+
+Published
+
+14
+
+Business pricing packages / Rocky.ai
+
+Undated (© 2026)
+
+15
+
+Final Round AI closes $6.88M seed / The AI
+Insider
+
+2025-02-03 (stale)
+
+16
+
+Indeed Sourcing Assistant release / Business
+Wire
+
+~2026-06-15
+
+17
+
+Gloat introduces Agentic HR / Business Wire
+
+2026-03-31 (stale for releases)
+
+18
+
+Gloat lays off 20% of workforce / Globes
+
+2026-03-02
+
+19
+
+Fuel50 launches Career Advisor Agent /
+NatLawReview (press release)
+
+2026-05-13
+
+20
+
+Phoenix Education Partners to acquire Fuel50 /
+Fuel50
+
+2026-09-17
+
+21
+
+Multi-agent AI for talent acquisition arrives /
+Josh Bersin
+
+2026-07-15
+
+22
+
+Eightfold transforms upskilling with Career
+Hub / Training Industry
+
+2021-02-10 (stale)
+
+23
+
+Workday mobility agent and internal career
+freeze / Gene Dai blog
+
+2026-10-09
+
+24
+
+SAP SuccessFactors 1H 2026 release asset /
+SAP
+
+2026-04 (stale for releases)
+
+25
+
+Guild Education / Wikipedia
+
+Undated
+
+26
+
+santifer/career-ops / GitHub
+
+Undated (last commit unverified)
+
+27
+
+srbhr/Resume-Matcher / GitHub
+
+Undated (last commit unverified)
+
+28
+
+feder-cr/Jobs_Applier_AI_Agent_AIHawk /
+GitHub
+
+Undated (last commit unverified)
+
+29
+
+speedyapply/JobSpy / GitHub
+
+Undated (last commit unverified)
+
+30
+
+ONET database license / ONET Resource
+Center
+
+Site updated 2026-10-06
+
+31
+
+Use ESCO services: API / European
+Commission
+
+Undated
+
+32
+
+Free API access / Lightcast docs
+
+Undated
+
+33
+
+AdaptJobRec / arXiv 2508.13423 (AAAI 2026)
+
+~2025-08
+
+Page 17 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+#
+
+Source
+
+Published
+
+34
+
+STEP: career path recommendation / arXiv
+2607.11722
+
+~2026-07
+
+35
+
+Job site Hired, once valued at $500M,
+discusses winding down / The Information
+
+Unverified (believed mid-2024)
+
+36
+
+Karat acquires Triplebyte assessment product /
+Business Wire
+
+2023-03-16
+
+37
+
+Springshare acquires Pathrise / Springshare
+
+2025-10-21
+
+38
+
+Shapr / Wikipedia
+
+Undated
+
+39
+
+CareerBuilder + Monster initiates Chapter 11 /
+ERE
+
+Mid-2025 (from headline)
+
+40
+
+CareerBuilder + Monster cites hiring
+slowdown, competition from AI / Staffing
+Industry Analysts
+
+Mid-2025 (from headline)
+
+41
+
+Coaching industry continues global growth
+with $5.34B revenue / ICF
+
+2025-09-16
+
+42
+
+LinkedIn just launched AI job coach / Yahoo
+Tech
+
+2023-11-02 (stale)
+
+43
+
+Google's Career Dreamer uses AI to help you
+explore job possibilities / TechCrunch
+
+2025-02-19 (stale)
+
+44
+
+Career Dreamer / Grow with Google
+
+Undated
+
+45
+
+OpenAI announces AI-powered hiring platform
+/ TechCrunch
+
+2025-09-04 (stale)
+
+46
+
+ChatGPT Jobs feature / Careerflow blog
+
+Dated 2026-11-08 (content appears
+stale)
+
+47
+
+HR tech market 2025 / S&P Global Market
+Intelligence (451 Research)
+
+2026-02-11
+
+48
+
+AI Pulse: job search agent crosses 69,000 stars
+/ Enterprise DNA
+
+2026-08-30
+
+49
+
+AI Pulse: job search agent rides installed CLI
+distribution / Enterprise DNA
+
+2026-09-19
+
+50
+
+Obsidian commercial license discussion /
+Hacker News
+
+~2025-02 (approximate)
+
+Page 18 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+#
+
+Source
+
+Published
+
+51
+
+Big Tech ruined the cloud, so we're renaming
+ours / Home Assistant
+
+2026-10-02
+
+52
+
+LifeWork Career GPS / LifeWork
+
+Undated (© 2026)
+
+53
+
+Career GPS: The Career Trajectory Engine /
+careergps.online
+
+Undated (© 2026)
+
+54
+
+Grug: AI-powered Career GPS / Apple App
+Store
+
+Undated (© 2026)
+
+55
+
+Gap2Skill: AI-Powered Career GPS / Gap2Skill
+
+Undated (© 2026)
+
+56
+
+Career Breakup – AI Job Coach (Path AI) /
+Apple App Store
+
+Version history to 2026-07-03
+
+57
+
+Traecta / Peerlist
+
+Undated
+
+58
+
+SmartRolePath AI career roadmaps / Product
+Hunt
+
+~2026-07
+
+59
+
+Copilot Career Coach user guide / University of
+Iowa HR
+
+~2025-12
+
+60
+
+CareerVillage AI Career Coach /
+aicareercoach.org
+
+Undated (© 2026)
+
+61
+
+Poojasri06/career-gps / GitHub
+
+Undated
+
+62
+
+Talent Marketplace agent / Gloat
+
+Updated 2026-06-25
+
+63
+
+Fuel50 Career Journeys PDF / Fuel50
+
+Undated
+
+64
+
+Career pathing blog / Fuel50
+
+2026-06-03
+
+65
+
+What Should I Become? When LLMs Present a
+Slice of Opportunity as the Whole / AAAI AIES
+2026
+
+2026
+
+66
+
+SOLAR: serendipity-aligned LLM recommender
+/ Findings of EMNLP 2025 (ACL Anthology)
+
+2025
+
+67
+
+Bächli, Lalive & Pellizzari RCT on skill-based
+recommendations / RFBerlin
+
+2025-10-30
+
+68
+
+How I built CareerMind, an offline AI career
+mentor / dev.to
+
+"Jun 14" (year not stated)
+
+69
+
+CAREERGPS trademark serial 99824417 /
+Markinton
+
+Filed 2026-05-14
+
+Page 19 of 20
+
+AI Career Advisers & Living Path Planners: Market Research
+
+#
+
+Source
+
+Published
+
+70
+
+Final Round AI reviews / Trustpilot
+
+Reviews Feb–Jul 2026
+
+71
+
+Jobscan reviews / Trustpilot
+
+Reviews Jul–Oct 2026
+
+72
+
+AI job search tools: what Reddit says /
+AIToolDiscovery
+
+Updated 2026-11-02
+
+73
+
+An AI trust crisis: only 8% of job seekers call it
+fair / Greenhouse
+
+2025-11-19
+
+74
+
+Greenhouse report: more applications, fewer
+recruiters / RecTech Media
+
+2026-05-09
+
+75
+
+Are job search platforms exploiting job seekers
+for their personal data? / Incogni
+
+2026-06-03 (survey May 2026)
+
+76
+
+AI applicant report / Resume Now
+
+2025-03 (stale)
+
+77
+
+Why AI should not be your only career coach /
+Metaintro
+
+2026-07 (updated 2026-09)
+
+78
+
+Track job applications and prep interviews with
+Notion and GPT-5-mini / n8n
+
+Undated
+
+79
+
+Introducing new Microsoft 365 Copilot agents /
+Microsoft Tech Community
+
+2025-11-18
+
+80
+
+AI career planning / PathWise
+
+2026-08-07 (updated 2026-10-02)
+
+81
+
+How to cancel Kickresume and export resumes
+2026 / GitHub
+
+2026
+
+82
+
+CareerPulse: open source, self-hosted /
+CareerPulse
+
+Undated
+
+83
+
+Local AI job application framework built on
+Claude Code / aitoolly
+
+2026-10-19
+
+84
+
+A quarter of Gen Zers followed ChatGPT career
+advice / Yahoo (Fortune)
+
+2025-08 (stale)
+
+85
+
+Greenhouse CEO calls it a "doom loop" /
+Benzinga (snippet only; fetch failed)
+
+2026-07
+
+86
+
+Notion job application tracker template /
+Gumroad seller
+
+Undated
+
+Page 20 of 20
+
+

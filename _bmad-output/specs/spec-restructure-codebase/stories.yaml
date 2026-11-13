@@ -1,0 +1,49 @@
+- id: "1"
+  title: README module map
+  description: >-
+    Open the README with the pipeline module map from CAP-1, pointing at
+    today's files. Later stories update the paths as modules move.
+  done_checkpoint: true
+- id: "2"
+  title: Move personal config to TOML
+  description: >-
+    Replace profile.py and the root company_blocklist.txt with config/
+    data files read only by jobsearch/config.py (CAP-4, spine AD-7).
+  spec_checkpoint: true
+  done_checkpoint: true
+  invoke_dev_with: >-
+    Carry the content over without changing its substance. Tests load
+    config/profile.example.toml, never the personal file.
+- id: "3"
+  title: Package skeleton with bootstrap and model
+  description: >-
+    Create jobsearch/ with bootstrap.py (enter_repo_root) and model.py,
+    moving Job and its identity helpers out of email_parser (CAP-3, AD-3, AD-4).
+  done_checkpoint: true
+- id: "4"
+  title: Move modules into pipeline-stage folders
+  description: >-
+    Move every remaining root module into its jobsearch/ stage folder,
+    add empty root shims for command scripts, and repoint the tests (CAP-2, CAP-5).
+  spec_checkpoint: true
+  done_checkpoint: true
+  invoke_dev_with: >-
+    Follow spine AD-5, AD-6 and AD-9 exactly. Update AGENTS.md and README
+    paths in the same change.
+- id: "5"
+  title: Single jobs CLI
+  description: >-
+    Add the jobs <verb> <index> entry point via pyproject.toml, make the
+    dashboard emit it, switch .mcp.json and the mod, delete shims (CAP-6).
+  spec_checkpoint: true
+  done_checkpoint: true
+- id: "6"
+  title: Build the clean fresh repository
+  description: >-
+    Produce the new repo as a filtered copy of the history with all
+    personal data stripped from tree and history (CAP-7).
+  spec_checkpoint: true
+  done_checkpoint: true
+  invoke_dev_with: >-
+    Work on a copy; never rewrite the original repo. Verify with a full
+    history search before anything is pushed anywhere.

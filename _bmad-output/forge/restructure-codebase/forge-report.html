@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Restructure Forge Report</title>
+<style>
+:root{--bg:#f7f3ea;--ink:#2a2420;--muted:#6b6058;--card:#fffdf8;--line:#ddd2c0;--seal:#9b1c1c;--ok:#2f6b3a}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1917;--ink:#ece6dc;--muted:#a89f94;--card:#262220;--line:#3d3631;--seal:#d14b4b;--ok:#6fbf7d}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px}
+h1{font-size:1.8rem;margin:0 0 4px}h2{font-size:1.15rem;margin:28px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.sub{color:var(--muted);margin:0 0 20px}
+.head{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:8px 0}
+ul{padding-left:20px;margin:6px 0}li{margin:4px 0}
+.kill li::marker{content:"✗  ";color:var(--seal)}.lock li::marker{content:"✓  ";color:var(--ok)}
+code{font-size:.9em;background:var(--line);padding:1px 4px;border-radius:3px}
+.voice{display:flex;gap:10px;align-items:flex-start}.voice b{white-space:nowrap}
+</style></head><body><main>
+<div class="head">
+<svg width="140" height="140" viewBox="0 0 140 140" aria-label="Hardened seal">
+<circle cx="70" cy="70" r="62" fill="var(--seal)"/>
+<circle cx="70" cy="70" r="52" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="70" y="66" text-anchor="middle" fill="#fff" font-family="Georgia" font-size="17" font-weight="bold" letter-spacing="2">HARDENED</text>
+<text x="70" y="86" text-anchor="middle" fill="#fff" fill-opacity=".85" font-family="Georgia" font-size="10">2026-11-09</text>
+</svg>
+<div><h1>Restructure the codebase</h1>
+<p class="sub">Give the flat, organically grown job-search-automation repo a structure that is easy to navigate and safe to show.</p></div>
+</div>
+
+<h2>Outcome</h2>
+<div class="card">The idea holds up, reframed. The real barrier to showing the repo was <b>personal data in git</b>, not tidiness. The navigation problem is solved by grouping modules by pipeline stage, done in two safe steps.</div>
+
+<h2>Locked decisions</h2>
+<ul class="lock">
+<li>A README module map comes first: Gmail → ingest → triage → evaluate → store → review/act → dashboard/MCP.</li>
+<li>One <code>jobsearch/</code> package grouped by pipeline stage: ingest, scoring, store, actions, ui. <code>Job</code> moves out of the email parser.</li>
+<li>Profile and blocklist become data: the personal copy is gitignored, an example is committed.</li>
+<li>Step 1 moves the files with the old commands still working. Step 2 adds a single <code>jobs &lt;verb&gt;</code> CLI, emitted by the dashboard.</li>
+</ul>
+
+<h2>Rejected</h2>
+<ul class="kill">
+<li>A layered domain/persistence/presentation split: jargon for an ops/product audience.</li>
+<li>Moving the files and adding the CLI in one pass: doubles what can break.</li>
+</ul>
+
+<h2>Weak points that survived</h2>
+<ul>
+<li>"No tests folder" was wrong: <code>tests/</code> and <code>parsers/</code> already existed.</li>
+<li><code>profile.py</code> and <code>company_blocklist.txt</code> are tracked in all 21 commits. A clean tree doesn't clean the history. Still open: a fresh public repo or a history rewrite.</li>
+<li>The config format and the AGENTS.md invariants during the move (MCP stdout, relative DB path) are still undecided.</li>
+</ul>
+
+<h2>Pressure-tested by</h2>
+<div class="card voice"><b>🏗️ Winston</b><span>System Architect: "What does it buy?" Pushed for the README map first and the stage-based grouping that fits the audience.</span></div>
+<div class="card voice"><b>🧾 Rosa Iglesias</b><span>A maintainer scarred by a half-finished rewrite (generated persona): "Name the pain first." Forced the two-step sequencing.</span></div>
+</main></body></html>

@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career GPS Brainstorm</title>
+<style>
+:root{
+  --bg:#f3ecdc;
+  --paper:#fbf6ea;
+  --ink:#2b2620;
+  --muted:#6f6556;
+  --grid:rgba(120,100,70,.10);
+  --road:#d9c9a6;
+  --road-edge:#b9a57c;
+  --user:#d9480f;
+  --user-soft:#ffe3d1;
+  --user-ink:#7a2400;
+  --coach:#1c7c7d;
+  --coach-soft:#dcefee;
+  --chosen:#2f8a3c;
+  --chosen-soft:#dff1df;
+  --closed:#9b9284;
+  --sign:#f2c230;
+  --danger:#c0392b;
+  --screen:#14201f;
+  --screen-ink:#d6f5ec;
+  --screen-accent:#5fe0b5;
+  --shadow:0 2px 0 rgba(60,45,20,.12),0 8px 24px rgba(60,45,20,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10161b;
+    --paper:#18212a;
+    --ink:#e8e2d4;
+    --muted:#a39a8a;
+    --grid:rgba(140,170,190,.07);
+    --road:#2c3946;
+    --road-edge:#41536a;
+    --user:#ff8a4c;
+    --user-soft:#3a2216;
+    --user-ink:#ffc7a6;
+    --coach:#5cc4c4;
+    --coach-soft:#173032;
+    --chosen:#6fd67c;
+    --chosen-soft:#1a3320;
+    --closed:#6e6a62;
+    --sign:#e7b928;
+    --danger:#ff6b5b;
+    --screen:#071010;
+    --screen-ink:#cdf4e7;
+    --screen-accent:#5fe0b5;
+    --shadow:0 2px 0 rgba(0,0,0,.35),0 8px 24px rgba(0,0,0,.3);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+  line-height:1.5;overflow-x:hidden;
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 64px}
+h1,h2,h3{line-height:1.15;margin:0}
+.mono{font-family:Consolas,"SFMono-Regular",Menlo,monospace}
+small,.muted{color:var(--muted)}
+
+/* ---------- header ---------- */
+header.hero{padding:40px 0 8px;position:relative}
+.coords{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font-size:clamp(34px,8vw,64px);font-weight:800;letter-spacing:-.02em;margin:8px 0 10px}
+.hero h1 span{color:var(--user)}
+.hero p.lede{max-width:620px;font-size:17px;margin:0 0 18px}
+.goals{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.goals li{background:var(--paper);border:1px solid var(--road-edge);border-radius:999px;padding:4px 12px;font-size:13px}
+.goals b{color:var(--user)}
+.legend{display:flex;flex-wrap:wrap;gap:12px 22px;background:var(--paper);border:1px dashed var(--road-edge);border-radius:12px;padding:12px 14px;font-size:13px;box-shadow:var(--shadow)}
+.legend div{display:flex;align-items:center;gap:8px}
+.pin{width:16px;height:16px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);flex:none}
+.pin.u{background:var(--user)}
+.pin.c{background:transparent;border:2px solid var(--coach)}
+.pin.d{background:var(--chosen)}
+.pin.x{background:transparent;border:2px dashed var(--closed)}
+
+/* ---------- route spine ---------- */
+.route{position:relative;margin-top:36px;padding-left:34px}
+.route::before{
+  content:"";position:absolute;left:11px;top:0;bottom:0;width:10px;border-radius:6px;
+  background:var(--road);border-left:2px solid var(--road-edge);border-right:2px solid var(--road-edge);
+}
+.route::after{
+  content:"";position:absolute;left:15px;top:0;bottom:0;width:2px;
+  background:repeating-linear-gradient(var(--paper) 0 10px,transparent 10px 22px);
+}
+.stop{position:relative;margin:0 0 56px}
+.stop>.marker{
+  position:absolute;left:-34px;top:2px;width:32px;height:32px;border-radius:50%;
+  display:grid;place-items:center;font-weight:800;font-size:14px;z-index:2;
+  background:var(--ink);color:var(--bg);border:3px solid var(--bg);
+}
+.stop.skipped>.marker{background:var(--bg);color:var(--closed);border:3px dashed var(--closed)}
+.stop.dest>.marker{background:var(--chosen);color:#fff}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.stop h2{font-size:clamp(24px,5vw,34px);font-weight:800;margin-bottom:8px}
+.stop .intro{max-width:640px;margin:0 0 18px}
+
+/* ---------- idea cards ---------- */
+.ideas{display:grid;gap:10px}
+.idea{
+  position:relative;border-radius:12px;padding:12px 14px 12px 40px;background:var(--paper);
+  box-shadow:var(--shadow);border:1px solid transparent;
+}
+.idea::before{
+  content:"";position:absolute;left:13px;top:15px;width:14px;height:14px;
+  border-radius:50% 50% 50% 0;transform:rotate(-45deg);
+}
+.idea .who{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:2px}
+.idea.u{background:var(--user-soft);border-color:var(--user);font-size:17px;font-weight:600;color:var(--ink)}
+.idea.u::before{background:var(--user)}
+.idea.u .who{color:var(--user)}
+.idea.c{font-size:14.5px;color:var(--ink)}
+.idea.c::before{border:2px solid var(--coach)}
+.idea.c .who{color:var(--coach)}
+.idea.d{background:var(--chosen-soft);border-color:var(--chosen);font-weight:600}
+.idea.d::before{background:var(--chosen)}
+.idea.d .who{color:var(--chosen)}
+.idea.u.big{font-size:19px}
+
+/* ---------- road signs (corrections) ---------- */
+.signs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:22px 0 4px}
+.roadsign{
+  background:var(--sign);color:#1d1a12;border-radius:10px;padding:14px 14px 14px 62px;position:relative;
+  border:3px solid #1d1a12;box-shadow:var(--shadow);font-size:14px;
+}
+.roadsign::before{
+  content:"";position:absolute;left:14px;top:14px;width:34px;height:34px;transform:rotate(45deg) scale(.82);
+  background:#1d1a12;border-radius:4px;
+}
+.roadsign::after{content:"!";position:absolute;left:26px;top:16px;color:var(--sign);font-weight:900;font-size:22px}
+.roadsign b{display:block;text-transform:uppercase;letter-spacing:.08em;font-size:12px;margin-bottom:2px}
+
+/* ---------- first principles compass ---------- */
+.compass-row{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:center;margin-bottom:18px}
+@media (min-width:700px){.compass-row{grid-template-columns:300px minmax(0,1fr)}}
+.compass{width:100%;max-width:300px;margin:0 auto;display:block}
+.compass text{font-family:inherit}
+.bedrock{
+  background:var(--paper);border-radius:12px;padding:14px;box-shadow:var(--shadow);
+  border-left:6px solid var(--coach);font-size:14.5px;
+}
+.bedrock + .bedrock{margin-top:10px}
+.bedrock.u{border-left-color:var(--user);background:var(--user-soft);font-size:16px;font-weight:600}
+.bedrock .who{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--coach)}
+.bedrock.u .who{color:var(--user)}
+
+.reframe{
+  margin:20px 0;padding:16px;border-radius:14px;background:var(--paper);box-shadow:var(--shadow);
+  display:grid;gap:12px;
+}
+.steps-belt{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border-radius:999px;padding:4px 12px;font-size:13px;border:1.5px solid var(--road-edge);background:var(--bg)}
+.chip.job{border-color:var(--coach);color:var(--coach);font-weight:700}
+.chip.new{border-style:dashed}
+
+/* ---------- reverse brainstorming flip signs ---------- */
+.flipgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.flip{
+  appearance:none;border:0;padding:0;background:none;text-align:left;cursor:pointer;color:inherit;font:inherit;
+  perspective:900px;min-height:190px;display:block;width:100%;
+}
+.flip .inner{position:relative;width:100%;height:100%;min-height:190px;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;
+  padding:14px 14px 34px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;
+}
+.face.fail{background:var(--paper);border:3px solid var(--danger)}
+.face.rule{background:var(--chosen-soft);border:3px solid var(--chosen);transform:rotateY(180deg)}
+.face .tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.face.fail .tag{color:var(--danger)}
+.face.rule .tag{color:var(--chosen)}
+.face .txt{font-size:15px}
+.face .by{position:absolute;left:14px;bottom:10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:700}
+.face .by.u{color:var(--user)}
+.face .by.c{color:var(--coach)}
+.flip.byu .face.fail{box-shadow:0 0 0 3px var(--user-soft),var(--shadow)}
+.flip.byu .face .txt{font-weight:600;font-size:16px}
+.noentry{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--danger)}
+.noentry::after{content:"";position:absolute;left:6px;right:6px;top:13px;height:4px;background:#fff;border-radius:2px}
+.goarrow{position:absolute;right:12px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--chosen)}
+.goarrow::after{content:"";position:absolute;left:9px;top:7px;border-left:14px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.hint{font-size:13px;color:var(--muted);margin:0 0 12px}
+.flip:focus-visible{outline:3px solid var(--user);outline-offset:4px;border-radius:14px}
+
+.recalc{
+  margin-top:22px;border-radius:16px;padding:16px;background:var(--screen);color:var(--screen-ink);
+  box-shadow:var(--shadow);overflow:hidden;
+}
+.recalc h3{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--screen-accent);margin-bottom:10px}
+.turns{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.turns li{display:flex;gap:10px;align-items:flex-start;border:1px solid rgba(95,224,181,.25);border-radius:10px;padding:10px}
+.turns .arrow{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:rgba(95,224,181,.15);color:var(--screen-accent);font-weight:900}
+.turns li.wild{border-color:#ffb36b;border-style:dashed}
+.turns li.wild .arrow{background:rgba(255,179,107,.18);color:#ffb36b}
+.turns small{color:#8fb9ab;display:block}
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--screen-accent);margin-right:8px;animation:p 1.6s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(95,224,181,.6)}100%{box-shadow:0 0 0 12px rgba(95,224,181,0)}}
+
+/* ---------- skipped stop ---------- */
+.closed{
+  border:2px dashed var(--closed);border-radius:14px;padding:16px;color:var(--muted);
+  background:repeating-linear-gradient(135deg,transparent 0 14px,var(--grid) 14px 28px);
+}
+.closed .barrier{display:flex;gap:0;margin-bottom:12px;height:16px;border-radius:4px;overflow:hidden;max-width:260px}
+.closed .barrier i{flex:1;background:var(--closed)}
+.closed .barrier i:nth-child(even){background:var(--paper)}
+.closed .whys{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.closed .whys span{border:1.5px dashed var(--closed);border-radius:999px;padding:2px 10px;font-size:12px}
+
+/* ---------- decision tree ---------- */
+.treebox{background:var(--paper);border-radius:16px;padding:12px;box-shadow:var(--shadow)}
+.tree{width:100%;height:auto;display:block}
+.tree text{font-family:inherit}
+.tree .lbl{fill:var(--ink);font-size:11px}
+.tree .lblb{fill:var(--ink);font-size:12px;font-weight:700}
+.tree .dim{opacity:.42}
+.branchnotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:14px}
+.bn{border-radius:12px;padding:10px 12px;background:var(--paper);box-shadow:var(--shadow);font-size:14px;border:2px solid transparent}
+.bn b{font-size:18px;margin-right:6px}
+.bn.pick{border-color:var(--chosen);background:var(--chosen-soft)}
+.bn.no{opacity:.65}
+
+.ledger{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:18px 0}
+@media (min-width:700px){.ledger{grid-template-columns:1fr 1fr}}
+.ledger .col{background:var(--paper);border-radius:12px;padding:14px;box-shadow:var(--shadow)}
+.ledger h3{font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.ledger ul{margin:0;padding-left:18px;font-size:14px}
+.ledger li{margin:3px 0}
+.ledger .ours h3{color:var(--user)}
+.ledger .theirs h3{color:var(--coach)}
+
+/* ---------- destination ---------- */
+.device{
+  background:var(--screen);color:var(--screen-ink);border-radius:26px;padding:18px;
+  border:6px solid #000;box-shadow:0 20px 60px rgba(0,0,0,.25);position:relative;overflow:hidden;
+}
+.device::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(95,224,181,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(95,224,181,.07) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+.device>*{position:relative}
+.arrived{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--screen-accent)}
+.device h3{font-size:clamp(22px,5vw,32px);margin:6px 0 4px;color:#fff}
+.device .sub{color:#9fc8bb;font-size:14px;margin:0 0 16px}
+.minimap{width:100%;height:auto;display:block;margin:6px 0 16px}
+.prefs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:0;padding:0;list-style:none}
+.prefs li{background:rgba(255,255,255,.04);border:1px solid rgba(95,224,181,.22);border-radius:10px;padding:9px 10px;font-size:13.5px}
+.prefs li b{color:var(--screen-accent);display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.prefs li.u{border-color:#ff9a5c}
+.prefs li.u b{color:#ffb07f}
+.device .divider{height:1px;background:rgba(95,224,181,.2);margin:16px 0}
+.poi{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.poi li{display:flex;gap:10px;font-size:14px}
+.poi li::before{content:"";flex:none;width:10px;height:10px;margin-top:6px;border-radius:2px;background:var(--screen-accent);transform:rotate(45deg)}
+
+footer{margin-top:20px;padding-top:18px;border-top:1px dashed var(--road-edge);font-size:13px;color:var(--muted)}
+.tally{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:8px}
+.tally b{font-size:22px;display:block;color:var(--ink)}
+.tally .u b{color:var(--user)}
+.tally .c b{color:var(--coach)}
+
+@media (prefers-reduced-motion: reduce){
+  .flip .inner{transition:none}.pulse{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="coords mono">Session log &middot; 2026-11-10 &middot; mode: partner &middot; status: arrived</div>
+  <h1>Career <span>GPS</span> Brainstorm</h1>
+  <p class="lede">A road trip that started at "evolve my job-search app, or build on career-ops?" and ended somewhere bigger: a planner that shows you the next few turns toward who you want to become.</p>
+  <ul class="goals">
+    <li><b>1</b> learn AI-assisted building with BMad</li>
+    <li><b>2</b> a showcase for the job hunt</li>
+    <li><b>3</b> make money</li>
+  </ul>
+  <div class="legend" aria-label="Legend">
+    <div><span class="pin u"></span><strong>Driver</strong>&nbsp;the user's idea or insight</div>
+    <div><span class="pin c"></span>Navigator: the coach's idea</div>
+    <div><span class="pin d"></span>Decision locked in</div>
+    <div><span class="pin x"></span>Planned stop, not visited</div>
+  </div>
+</header>
+
+<main class="route">
+
+  <!-- ===== DEPARTURE ===== -->
+  <section class="stop">
+    <div class="marker">&#9679;</div>
+    <div class="kicker">Departure</div>
+    <h2>Where the trip began</h2>
+    <div class="ideas">
+      <div class="idea u"><span class="who">Driver &middot; direction</span>Open question: evolve the current app, or build on career-ops (MIT, ~71k stars, local skills + CLI)?</div>
+      <div class="idea u"><span class="who">Driver &middot; direction</span>Add a career-advisor module: start from where you are now, suggest next roles and training, then search jobs for that target.</div>
+      <div class="idea d"><span class="who">Itinerary set by the user</span>Route: First Principles &rarr; Reverse Brainstorming &rarr; Five Whys &rarr; Decision Tree Mapping.</div>
+    </div>
+  </section>
+
+  <!-- ===== STOP 1: FIRST PRINCIPLES ===== -->
+  <section class="stop">
+    <div class="marker">1</div>
+    <div class="kicker">Stop 1 &middot; First Principles Thinking</div>
+    <h2>Dig down to the bedrock</h2>
+    <p class="intro">Before choosing a road, they asked what is actually true about career moves. The user's five inputs became the compass for the rest of the trip.</p>
+
+    <div class="compass-row">
+      <svg class="compass" viewBox="0 0 300 300" role="img" aria-label="Compass of five career inputs, with aspiration at north">
+        <circle cx="150" cy="150" r="128" fill="var(--paper)" stroke="var(--road-edge)" stroke-width="2"/>
+        <circle cx="150" cy="150" r="96" fill="none" stroke="var(--road-edge)" stroke-dasharray="3 5"/>
+        <g stroke="var(--road-edge)" stroke-width="1">
+          <line x1="150" y1="22" x2="150" y2="278"/><line x1="22" y1="150" x2="278" y2="150"/>
+        </g>
+        <!-- five-point star: aspiration at top -->
+        <polygon points="150,40 172,130 254,120 182,170 214,250 150,200 86,250 118,170 46,120 128,130"
+                 fill="var(--user-soft)" stroke="var(--user)" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="150,40 162,150 150,160 138,150" fill="var(--user)"/>
+        <circle cx="150" cy="150" r="7" fill="var(--ink)"/>
+        <text x="150" y="16" text-anchor="middle" font-size="13" font-weight="800" fill="var(--user)">ASPIRATION</text>
+        <text x="150" y="30" text-anchor="middle" font-size="10" fill="var(--muted)">who you want to become</text>
+        <text x="262" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Knowledge</text>
+        <text x="236" y="272" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Training</text>
+        <text x="64" y="272" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Experience</text>
+        <text x="40" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Traits</text>
+      </svg>
+      <div>
+        <div class="bedrock u"><span class="who">Driver &middot; insight</span>Career moves start from five inputs: knowledge, training, job experience, personal traits, and who you want to become.</div>
+        <div class="bedrock"><span class="who">Navigator</span>The most valuable asset is not the code. It is the judgment data collected so far: skips, reasons, score feedback, calibration.</div>
+        <div class="bedrock"><span class="who">Navigator</span>Turn aspiration into data: put a target profile next to the current one, and let the advisor measure the gap.</div>
+      </div>
+    </div>
+
+    <div class="ideas">
+      <div class="idea u big"><span class="who">Driver &middot; idea</span>Expand the map: surface options you didn't know about, even when you already know your goal.</div>
+      <div class="idea u big"><span class="who">Driver &middot; idea</span>Passion without a path: the advisor supplies the concrete steps from passion to role.</div>
+      <div class="idea c"><span class="who">Navigator</span>Explorer mode: mine jobs.db for titles nobody searched for that still scored high. Unknown options backed by market evidence, not LLM guesses.</div>
+    </div>
+
+    <div class="reframe">
+      <div class="idea u big"><span class="who">Driver &middot; insight</span>A step is anything you can act on that moves you closer: a bridge job, a course, formal training, meeting someone, a trip, anything.</div>
+      <div class="steps-belt" aria-label="Step types">
+        <span class="chip job">job</span><span class="chip new">course</span><span class="chip new">formal training</span>
+        <span class="chip new">meet someone</span><span class="chip new">a trip</span><span class="chip new">move to X</span><span class="chip new">anything&hellip;</span>
+      </div>
+      <div class="idea c"><span class="who">Navigator &middot; reframe</span>A job is just one kind of step. Today's pipeline is a step recommender that only knows one step type. Generalize the scoring engine to rate any step by gap closed vs cost, and jobs become the first plug-in.</div>
+    </div>
+
+    <div class="ideas">
+      <div class="idea u"><span class="who">Driver &middot; insight</span>How cost is weighed differs per person (time vs money vs other), so it must be configurable.</div>
+      <div class="idea c"><span class="who">Navigator</span>Learn each user's cost weights from behaviour, like calibration does, and show the gap between stated and revealed preferences.</div>
+      <div class="idea u"><span class="who">Driver &middot; idea</span>Persona 2: a senior SWE rethinking their career, on a break studying AI, unsure where they'll live in the coming months.</div>
+      <div class="idea u"><span class="who">Driver &middot; direction</span>Open to new users in general, not only these personas.</div>
+      <div class="idea c"><span class="who">Navigator</span>Location is a variable, not a constraint. "Move to X" is itself a step: the advisor reasons about a life, not only job boards.</div>
+      <div class="idea d"><span class="who">Decision &middot; user</span>Everything stays open: location, seniority, industry, employment type (employee, freelance, startup). Nothing is hardcoded as fixed.</div>
+      <div class="idea c"><span class="who">Navigator</span>Anchor the open space with non-negotiables the user declares and can toggle. Today's blocklist and work-mode blockers become one user's non-negotiables, not code.</div>
+      <div class="idea d"><span class="who">Decision &middot; user</span>Preferences are always configurable and editable, because they keep changing.</div>
+      <div class="idea c"><span class="who">Navigator</span>Versioned preference history = a career journal of how the user's thinking changed. It doubles as showcase material.</div>
+    </div>
+
+    <div class="ideas" style="margin-top:18px">
+      <div class="idea u big"><span class="who">Driver &middot; the core question</span>Does our app improve on career-ops in anything, or does reusing a finished, tested tool save a lot of time and thinking?</div>
+      <div class="idea c"><span class="who">Navigator &middot; tension spotted</span>"Save thinking" serves goal 3 (money) but undercuts goal 1 (learning). The thinking <em>is</em> the learning.</div>
+      <div class="idea c"><span class="who">Navigator &middot; third path</span>Build the advisor as a separate layer that feeds career-ops or our pipeline: learn on the new part, reuse tested plumbing, contribute to the community.</div>
+    </div>
+
+    <div class="ledger">
+      <div class="col ours">
+        <h3>Only on our road</h3>
+        <ul>
+          <li>Gmail alert ingestion at the core: LinkedIn, Indeed, InfoJobs, Tecnoempleo, Tecdata, Wellfound (the Spanish market)</li>
+          <li>Calibration fed <em>into</em> the scoring prompt (career-ops: advisory only)</li>
+          <li>SQLite as primary store + MCP server + Claude Code mod</li>
+          <li>Model-comparison harness checked against the user's own reviews</li>
+          <li>Follow-up tracking</li>
+        </ul>
+      </div>
+      <div class="col theirs">
+        <h3>Where career-ops is ahead</h3>
+        <ul>
+          <li>55+ ATS scanners</li>
+          <li>CV PDF tailoring with fact-check, cover letters</li>
+          <li>Interview prep and story bank</li>
+          <li>Multi-CLI support, plugin registry</li>
+          <li>80k-star community, README in 18 languages</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="signs">
+      <div class="roadsign"><b>Correction &middot; coach</b>career-ops already has partial guidance: upskill (skill gap across reports), training (rates a course against your North Star), adjacent titles, projects, patterns. The real gap is narrower: no forward-looking path planner, no non-job steps beyond courses.</div>
+      <div class="roadsign"><b>Clarification &middot; user</b>Single user per install. "Multi-user" meant different people each running their own instance, with no accounts and no shared hosting. This replaces the earlier multi-user notes.</div>
+    </div>
+
+    <div class="ideas" style="margin-top:18px">
+      <div class="idea d"><span class="who">Decision &middot; user</span>The most exciting gap to build is the forward-looking path planner: target profile &rarr; a sequence of steps.</div>
+    </div>
+  </section>
+
+  <!-- ===== STOP 2: REVERSE BRAINSTORMING ===== -->
+  <section class="stop">
+    <div class="marker">2</div>
+    <div class="kicker">Stop 2 &middot; Reverse Brainstorming</div>
+    <h2>Drive the wrong way on purpose</h2>
+    <p class="intro">How would a path planner fail? Each wrong-way sign turns over into a rule of the road.</p>
+    <p class="hint">Tap a sign to flip it from failure to rule.</p>
+
+    <div class="flipgrid">
+      <button class="flip" type="button" aria-pressed="false">
+        <span class="inner">
+          <span class="face fail"><span class="noentry"></span><span class="tag">Failure</span><span class="txt">An 18-month static plan delivered on day one and never revisited.</span><span class="by c">Navigator</span></span>
+          <span class="face rule"><span class="goarrow"></span><span class="tag">Rule</span><span class="txt">The plan is alive: re-planned as life changes.</span><span class="by c">Navigator</span></span>
+        </span>
+      </button>
+      <button class="flip byu" type="button" aria-pressed="false">
+        <span class="inner">
+          <span class="face fail"><span class="noentry"></span><span class="tag">Failure</span><span class="txt">Far-fetched steps, like starting a PhD from scratch.</span><span class="by u">Driver &middot; user</span></span>
+          <span class="face rule"><span class="goarrow"></span><span class="tag">Rule</span><span class="txt">Only doable, near-term next steps.</span><span class="by u">Driver &middot; user</span></span>
+        </span>
+      </button>
+      <button class="flip" type="button" aria-pressed="false">
+        <span class="inner">
+          <span class="face fail"><span class="noentry"></span><span class="tag">Failure</span><span class="txt">Steps that ignore existing skills: "Python for beginners" for a senior SWE.</span><span class="by c">Navigator</span></span>
+          <span class="face rule"><span class="goarrow"></span><span class="tag">Rule</span><span class="txt">Steps build on proven experience.</span><span class="by c">Navigator</span></span>
+        </span>
+      </button>
+      <button class="flip byu" type="button" aria-pressed="false">
+        <span class="inner">
+          <span class="face fail"><span class="noentry"></span><span class="tag">Trust failure</span><span class="txt">Proposals that go against the user's personal choices or views.</span><span class="by u">Driver &middot; user</span></span>
+          <span class="face rule"><span class="goarrow"></span><span class="tag">Rule</span><span class="txt">Respect the user's values and views in every suggestion.</span><span class="by u">Driver &middot; user</span></span>
+        </span>
+      </button>
+      <button class="flip" type="button" aria-pressed="false">
+        <span class="inner">
+          <span class="face fail"><span class="noentry"></span><span class="tag">Failure</span><span class="txt">Echo chamber: too deferential, never challenges, and Explorer mode dies.</span><span class="by c">Navigator</span></span>
+          <span class="face rule"><span class="goarrow"></span><span class="tag">Rule &middot; user</span><span class="txt">Challenge the user, but label it clearly as a challenging proposal.</span><span class="by u">Driver &middot; user</span></span>
+        </span>
+      </button>
+      <button class="flip byu" type="button" aria-pressed="false">
+        <span class="inner">
+          <span class="face fail"><span class="noentry"></span><span class="tag">Failure (implied)</span><span class="txt">Advice that stays advice: nothing actually gets started.</span><span class="by u">Driver &middot; user</span></span>
+          <span class="face rule"><span class="goarrow"></span><span class="tag">Rule</span><span class="txt">Suggest small steps and start the next one on the spot, e.g. draft the letter right away.</span><span class="by u">Driver &middot; user</span></span>
+        </span>
+      </button>
+    </div>
+
+    <div class="recalc" aria-label="GPS model, as the coach proposed it">
+      <h3><span class="pulse"></span>Recalculating&hellip; the GPS model</h3>
+      <p style="margin:0 0 12px;font-size:14px;color:#9fc8bb">Navigator's idea: a GPS, not an atlas. A far destination, only the next 1-3 steps doable in weeks, and a recalculation after each one. Each recalculation gives 2 steps that fit + 1 labelled challenge, and reactions are logged to catch a "never" turning into a "maybe".</p>
+      <ol class="turns">
+        <li><span class="arrow">&#8593;</span><div>Fitting step<small>doable in weeks, builds on proven experience</small></div></li>
+        <li><span class="arrow">&#8599;</span><div>Fitting step<small>explains itself: gap closed, experience used, preference fit, so the user can correct the reasoning like score feedback</small></div></li>
+        <li class="wild"><span class="arrow">?</span><div>Wildcard: labelled challenge<small>the user's ask: challenge me, and say so</small></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== STOP 3: FIVE WHYS (SKIPPED) ===== -->
+  <section class="stop skipped">
+    <div class="marker">3</div>
+    <div class="kicker">Stop 3 &middot; Five Whys</div>
+    <h2 style="color:var(--muted)">Unvisited stop</h2>
+    <div class="closed">
+      <div class="barrier" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <p style="margin:0">On the itinerary, but the trip went another way. The user asked to <strong style="color:var(--user)">converge within at most 5 interactions on one question, start new vs improve existing, and leave the details for later</strong>. The remaining divergence was skipped. Five Whys was "folded in as needed" into the decision tree, and no separate whys were recorded.</p>
+      <div class="whys" aria-hidden="true"><span>why?</span><span>why?</span><span>why?</span><span>why?</span><span>why?</span></div>
+    </div>
+  </section>
+
+  <!-- ===== STOP 4: DECISION TREE ===== -->
+  <section class="stop">
+    <div class="marker">4</div>
+    <div class="kicker">Stop 4 &middot; Decision Tree Mapping</div>
+    <h2>The junction</h2>
+    <p class="intro">Four roads out of the build-vs-reuse question. One was taken, then it forked again.</p>
+
+    <div class="treebox">
+      <svg class="tree" viewBox="0 0 360 470" role="img" aria-label="Decision tree: four branches A to D, C chosen; C forks into own repo or new repo, new repo chosen, with three adapters">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--chosen)"/></marker>
+        </defs>
+        <!-- root -->
+        <rect x="70" y="8" width="220" height="42" rx="10" fill="var(--ink)"/>
+        <text x="180" y="26" text-anchor="middle" font-size="11" fill="var(--bg)" font-weight="700">Start new or improve existing?</text>
+        <text x="180" y="41" text-anchor="middle" font-size="10" fill="var(--bg)" opacity=".8">build vs reuse</text>
+        <!-- branches -->
+        <g fill="none" stroke-width="5" stroke-linecap="round">
+          <path class="dim" d="M180 50 C180 80, 45 80, 45 112" stroke="var(--road-edge)"/>
+          <path class="dim" d="M180 50 C180 80, 135 80, 135 112" stroke="var(--road-edge)"/>
+          <path class="dim" d="M180 50 C180 80, 315 80, 315 112" stroke="var(--road-edge)"/>
+          <path d="M180 50 C180 80, 225 80, 225 112" stroke="var(--chosen)" stroke-width="7" marker-end="url(#ah)"/>
+        </g>
+        <g class="dim">
+          <rect x="8" y="116" width="74" height="54" rx="9" fill="var(--paper)" stroke="var(--road-edge)" stroke-width="2"/>
+          <text x="45" y="136" text-anchor="middle" class="lblb">A</text>
+          <text x="45" y="152" text-anchor="middle" class="lbl">evolve</text>
+          <text x="45" y="164" text-anchor="middle" class="lbl">own app</text>
+          <rect x="98" y="116" width="74" height="54" rx="9" fill="var(--paper)" stroke="var(--road-edge)" stroke-width="2"/>
+          <text x="135" y="136" text-anchor="middle" class="lblb">B</text>
+          <text x="135" y="152" text-anchor="middle" class="lbl">adopt</text>
+          <text x="135" y="164" text-anchor="middle" class="lbl">career-ops</text>
+          <rect x="278" y="116" width="74" height="54" rx="9" fill="var(--paper)" stroke="var(--road-edge)" stroke-width="2"/>
+          <text x="315" y="136" text-anchor="middle" class="lblb">D</text>
+          <text x="315" y="152" text-anchor="middle" class="lbl">greenfield</text>
+          <text x="315" y="164" text-anchor="middle" class="lbl">rebuild</text>
+        </g>
+        <rect x="182" y="116" width="86" height="54" rx="9" fill="var(--chosen-soft)" stroke="var(--chosen)" stroke-width="3"/>
+        <text x="225" y="136" text-anchor="middle" class="lblb" fill="var(--chosen)">C &#10003;</text>
+        <text x="225" y="152" text-anchor="middle" class="lbl">planner module,</text>
+        <text x="225" y="164" text-anchor="middle" class="lbl">fed by any pipeline</text>
+        <!-- second fork -->
+        <g fill="none" stroke-linecap="round">
+          <path class="dim" d="M225 170 C225 205, 95 205, 95 236" stroke="var(--road-edge)" stroke-width="5" stroke-dasharray="2 9"/>
+          <path d="M225 170 C225 205, 260 205, 260 236" stroke="var(--chosen)" stroke-width="7" marker-end="url(#ah)"/>
+        </g>
+        <g class="dim">
+          <rect x="22" y="240" width="146" height="50" rx="9" fill="var(--paper)" stroke="var(--road-edge)" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="95" y="261" text-anchor="middle" class="lbl">inside own repo</text>
+          <text x="95" y="277" text-anchor="middle" class="lbl" font-style="italic">coach's first recommendation</text>
+        </g>
+        <rect x="186" y="240" width="148" height="50" rx="9" fill="var(--user-soft)" stroke="var(--user)" stroke-width="3"/>
+        <text x="260" y="261" text-anchor="middle" class="lblb" fill="var(--user)">NEW repo</text>
+        <text x="260" y="277" text-anchor="middle" class="lbl">user's call, pipeline-agnostic</text>
+        <!-- adapters -->
+        <g fill="none" stroke="var(--chosen)" stroke-width="4" stroke-linecap="round">
+          <path d="M260 290 C260 320, 70 320, 70 350"/>
+          <path d="M260 290 L180 350" />
+          <path d="M260 290 C260 320, 290 320, 290 350"/>
+        </g>
+        <text x="180" y="318" text-anchor="middle" font-size="10" fill="var(--muted)" letter-spacing="1.5">ADAPTERS</text>
+        <rect x="10" y="352" width="120" height="70" rx="9" fill="var(--paper)" stroke="var(--chosen)" stroke-width="2"/>
+        <text x="70" y="372" text-anchor="middle" class="lblb">1 &middot; own app</text>
+        <text x="70" y="390" text-anchor="middle" class="lbl">jobs.db +</text>
+        <text x="70" y="404" text-anchor="middle" class="lbl">calibration</text>
+        <rect x="134" y="352" width="96" height="70" rx="9" fill="var(--paper)" stroke="var(--chosen)" stroke-width="2"/>
+        <text x="182" y="372" text-anchor="middle" class="lblb">2 &middot; career-ops</text>
+        <text x="182" y="390" text-anchor="middle" class="lbl">reports/*.md,</text>
+        <text x="182" y="404" text-anchor="middle" class="lbl">applications.md</text>
+        <rect x="234" y="352" width="116" height="70" rx="9" fill="var(--paper)" stroke="var(--chosen)" stroke-width="2"/>
+        <text x="292" y="372" text-anchor="middle" class="lblb">none</text>
+        <text x="292" y="390" text-anchor="middle" class="lbl">manual CV +</text>
+        <text x="292" y="404" text-anchor="middle" class="lbl">preferences</text>
+        <text x="180" y="452" text-anchor="middle" font-size="11" fill="var(--muted)">full BMad flow in the new repo: brief &rarr; stories &rarr; code</text>
+      </svg>
+    </div>
+
+    <div class="branchnotes">
+      <div class="bn no"><b>A</b>Evolve own app</div>
+      <div class="bn no"><b>B</b>Adopt career-ops</div>
+      <div class="bn pick"><b>C</b>Planner as a new module fed by any pipeline. The coach recommended it inside the own repo, and the user chose C, likely working alongside career-ops.</div>
+      <div class="bn no"><b>D</b>Greenfield rebuild</div>
+    </div>
+
+    <div class="ideas" style="margin-top:16px">
+      <div class="idea d"><span class="who">Decision &middot; user</span>Pipeline-agnostic: works with our own pipeline, with career-ops, or with no job tool at all.</div>
+      <div class="idea c"><span class="who">Navigator</span>Pipeline-agnostic means a separate product with adapters.</div>
+      <div class="idea d"><span class="who">Decision &middot; user</span>The planner lives in a NEW repo. The current app stays and becomes the first adapter. Full BMad flow there, from brief to stories to code.</div>
+    </div>
+  </section>
+
+  <!-- ===== DESTINATION ===== -->
+  <section class="stop dest">
+    <div class="marker">&#9873;</div>
+    <div class="kicker">Destination &middot; Synthesis</div>
+    <h2>You have arrived</h2>
+
+    <div class="device">
+      <div class="arrived"><span class="pulse"></span>Destination reached</div>
+      <h3>A pipeline-agnostic career path planner</h3>
+      <p class="sub">GPS model &middot; new repo &middot; full BMad flow &middot; single user per install</p>
+
+      <svg class="minimap" viewBox="0 0 400 120" role="img" aria-label="Route from current app and career-ops adapters into the planner, toward a far destination">
+        <path d="M20 95 C90 95, 90 60, 160 60 S 250 30, 380 26" fill="none" stroke="rgba(95,224,181,.25)" stroke-width="12" stroke-linecap="round"/>
+        <path d="M20 95 C90 95, 90 60, 160 60 S 250 30, 380 26" fill="none" stroke="#5fe0b5" stroke-width="3" stroke-dasharray="6 6"/>
+        <path d="M30 20 C70 20, 110 50, 160 60" fill="none" stroke="rgba(95,224,181,.4)" stroke-width="3"/>
+        <circle cx="20" cy="95" r="7" fill="#ff9a5c"/>
+        <text x="20" y="115" text-anchor="middle" font-size="10" fill="#cdf4e7">current app</text>
+        <circle cx="30" cy="20" r="6" fill="#5fe0b5"/>
+        <text x="40" y="14" font-size="10" fill="#cdf4e7">career-ops</text>
+        <rect x="146" y="46" width="28" height="28" rx="6" fill="#071010" stroke="#5fe0b5" stroke-width="2"/>
+        <text x="160" y="65" text-anchor="middle" font-size="12" fill="#5fe0b5" font-weight="800">P</text>
+        <text x="160" y="92" text-anchor="middle" font-size="10" fill="#cdf4e7">planner</text>
+        <circle cx="380" cy="26" r="9" fill="none" stroke="#fff" stroke-width="2"/>
+        <circle cx="380" cy="26" r="3" fill="#fff"/>
+        <text x="372" y="52" text-anchor="end" font-size="10" fill="#cdf4e7">who you want to become</text>
+      </svg>
+
+      <ul class="prefs" aria-label="Route preferences">
+        <li class="u"><b>Avoid</b>far-fetched leaps: only near-term, doable steps</li>
+        <li><b>Prefer</b>steps that build on real experience</li>
+        <li class="u"><b>Any step type</b>job &middot; course &middot; person &middot; trip &middot; relocation</li>
+        <li class="u"><b>Open roads</b>everything open except the user's own non-negotiables</li>
+        <li><b>Explain</b>every step says why, and the user can correct it</li>
+        <li class="u"><b>Wildcard</b>one challenge per recalculation, always labelled</li>
+        <li class="u"><b>Go now</b>start the next step on the spot</li>
+        <li class="u"><b>Remember</b>versioned preference history, always editable</li>
+      </ul>
+
+      <div class="divider"></div>
+      <div class="arrived" style="margin-bottom:8px">Points of interest along the way</div>
+      <ul class="poi">
+        <li>Learned calibration, the one real edge over career-ops, becomes the planner's engine: it learns cost weights and reads reactions to wildcards.</li>
+        <li>Preference history = career journal = showcase.</li>
+        <li>Explorer mode mines adapter job data for destinations nobody searched for.</li>
+        <li>Adapter 1: this app (jobs.db + calibration). Adapter 2: career-ops. Or no pipeline at all.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="tally" id="tally"></div>
+  Keepsake of a partner-mode brainstorm, 2026-11-10. Built from the session log only. Orange pins mark the user's own contributions. Teal outlines mark the coach's.
+</footer>
+
+</div>
+<script>
+(function(){
+  document.querySelectorAll('.flip').forEach(function(b){
+    b.addEventListener('click',function(){
+      var on=b.classList.toggle('on');
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+  });
+  // tally from the log: user ideas/insights/directions/decisions vs coach ideas/insights
+  var t=document.getElementById('tally');
+  var data=[['u','23','driver entries (user)'],['c','24','navigator entries (coach)'],['','3','techniques driven'],['','1','stop left unvisited']];
+  t.innerHTML=data.map(function(d){return '<div class="'+d[0]+'"><b>'+d[1]+'</b>'+d[2]+'</div>';}).join('');
+})();
+</script>
+</body>
+</html>
