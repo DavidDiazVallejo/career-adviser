@@ -1,0 +1,10 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Run both pilot plan variants locally"
+description = "Give a facilitator a repeatable fictional session with an explicit static or refreshed group and a feasible-action scoring key."
+verify = "Run the same six-to-two-hour scenario in both groups and verify the displayed actions and scoring examples against the story."
+covers = ["R1", "R2"]
+after = []
+hitl = false
+risk = "medium"
