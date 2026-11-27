@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Adviser · First-session prototype</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#182822;background:#f1f4f0;--green:#175541;--line:#d7e0d8;--muted:#4d6259}
+*{box-sizing:border-box}body{margin:0}header{background:#12392f;color:#fff;padding:19px max(5vw,20px);display:flex;justify-content:space-between;gap:16px;align-items:center}header strong{font:700 1.4rem Georgia,serif}header span{font-size:.875rem;color:#d5e5d9}
+.layout{max-width:1120px;margin:46px auto;padding:0 20px;display:grid;grid-template-columns:210px minmax(0,1fr);gap:32px}
+nav{align-self:start}nav ol{list-style:none;padding:0;margin:10px 0 22px}nav li{padding:10px 14px;border-left:2px solid var(--line);color:var(--muted)}nav li:has([aria-current]){border-color:var(--green);background:#e0ebe1;color:#12392f;font-weight:700}nav li button{display:block;width:100%;text-align:left;border:0;background:transparent;color:inherit;padding:0;font-weight:inherit}nav li button:hover{text-decoration:underline}
+main{border:1px solid var(--line);border-radius:20px;padding:clamp(20px,5vw,48px);background:#fff;min-height:480px;box-shadow:0 10px 35px #12392f0b}h1,h2,h3,p{margin-top:0}h1{font:700 clamp(2rem,5vw,3.4rem)/1.04 Georgia,serif;letter-spacing:-.035em;margin-bottom:16px}h2{font:700 1.5rem Georgia,serif;margin-bottom:8px}h3{font-size:1rem;margin-bottom:4px}.lede,.muted{color:var(--muted)}.eyebrow{font-size:.875rem;color:var(--green);font-weight:750;margin-bottom:14px}
+label{display:block;font-weight:650;margin:16px 0 6px}input,textarea,button{font:inherit}input:not([type=radio]),textarea{width:100%;padding:10px;border:1px solid #80958a;border-radius:8px;background:#fff;color:inherit}textarea{min-height:105px;resize:vertical}fieldset{border:0;padding:0;margin:0}legend{font-weight:700}button{border:1px solid var(--green);border-radius:8px;background:var(--green);color:#fff;font-weight:650;padding:9px 15px;cursor:pointer}.secondary{background:white;color:var(--green)}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.hint{font-size:.875rem;color:var(--muted)}.note,.card{padding:16px 18px;margin:14px 0;border:1px solid var(--line);border-radius:12px}.note{background:#eef5ef}.warning{background:#fff6e5;border-color:#d9b674}.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}.option{display:block;cursor:pointer}.option input{margin-right:8px}.option p{font-weight:400;margin:6px 0}.option:has(input:checked){border-color:var(--green);background:#f0f7f1}.badge{display:inline-block;color:var(--green);background:#dceee1;border-radius:20px;padding:3px 9px;font-size:.875rem}.tasks{padding-left:20px;margin-bottom:0}.tasks li{margin:10px 0}.tasks small{display:block;color:var(--muted);font-size:.875rem}:focus-visible{outline:3px solid #326ac0;outline-offset:3px}.error{color:#a12d25;font-weight:650}#notice:empty{display:none}
+@media(max-width:680px){.layout{grid-template-columns:1fr;margin:18px auto;gap:10px}nav ol{display:flex;flex-wrap:wrap;margin:0 0 8px}nav li{padding:5px 9px;border:0;font-size:.875rem}.row{grid-template-columns:1fr}nav .secondary{padding:5px 9px}main{min-height:0}}
+</style>
+</head>
+<body>
+<header><strong>Career Adviser</strong><span>First-session prototype</span></header>
+<div class="layout">
+<nav aria-label="Session progress"><ol id="steps"></ol><p class="hint" id="save-status" role="status"></p><button type="button" class="secondary" id="restart">Clear saved session</button></nav>
+<main id="screen" aria-labelledby="heading"></main>
+</div>
+<script>
+const stages = ['Goal', 'CV', 'Follow-ups', 'Assumptions', 'Direction', 'Plan'];
+const start = new Date(2027, 0, 11, 12);
+const dayMs = 86400000;
+const tracks = [
+  {name:'Data analyst', hours:36, fit:'Your reporting and spreadsheet experience gives you a starting point for SQL, analysis, and dashboards.', tasks:[
+    ['Practice SQL queries',5,'Complete five queries that join, filter, and aggregate a sample dataset.'],
+    ['Clean a reporting dataset',5,'Publish a cleaned table and a brief data-quality note.'],
+    ['Build a dashboard',8,'Create a dashboard that answers three stakeholder questions.'],
+    ['Write a portfolio case study',6,'Explain the question, method, findings, and limitations.'],
+    ['Get feedback',4,'Ask an analyst to review the dashboard and record their feedback.'],
+    ['Prepare for applications',8,'Tailor your CV and prepare two examples to discuss in interviews.']]},
+  {name:'Reporting specialist', hours:24, fit:'This builds directly on recurring reports and communication with stakeholders.', tasks:[
+    ['Audit a sample report',4,'List three ways to make the report easier to use.'],
+    ['Automate a recurring calculation',4,'Demonstrate a repeatable report refresh.'],
+    ['Build a reporting sample',5,'Publish a report with a summary and a clear data source.'],
+    ['Write a handover guide',3,'Document each step needed to reproduce the report.'],
+    ['Ask for feedback',3,'Capture one peer review and make one revision.'],
+    ['Prepare a work sample',5,'Package your report and describe the outcome in your CV.']]},
+  {name:'Business analyst', hours:42, fit:'Your operations background transfers to process mapping and writing requirements.', tasks:[
+    ['Map a workflow',6,'Document its actors, decisions, and bottlenecks.'],
+    ['Draft interview questions',6,'Write questions that test the main bottleneck assumptions.'],
+    ['Write requirements',8,'Define a scope and acceptance criteria for an improvement.'],
+    ['Build a case study',8,'Compare two solutions and explain your recommendation.'],
+    ['Validate the case study',6,'Get feedback from a practitioner and document revisions.'],
+    ['Prepare for interviews',8,'Prepare a walkthrough and two examples of stakeholder trade-offs.']]}
+];
+const screen = document.querySelector('#screen');
+const stepList = document.querySelector('#steps');
+const profileKey = 'career-adviser.first-session.v1';
+const fresh = () => ({stage:0, reached:0, goal:'', cv:'', focus:'', deadline:'2027-03-12', daily:'1', schedule:'Weekdays only', chosen:null, adjustment:'', preferred:null});
+function loadProfile() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(profileKey));
+    if (saved && Number.isInteger(saved.stage) && Number.isInteger(saved.reached)
+        && saved.stage >= 0 && saved.stage <= saved.reached && saved.reached < stages.length) {
+      return {...fresh(), ...saved};
+    }
+  } catch {
+    // The mockup remains usable when browser storage is unavailable.
+  }
+  return fresh();
+}
+let state = loadProfile();
+function saveProfile() {
+  try {
+    localStorage.setItem(profileKey, JSON.stringify(state));
+    return 'Saved on this browser. Reopen this page to resume.';
+  } catch {
+    return 'Browser storage is unavailable. Keep this page open to retain progress.';
+  }
+}
+function updateAnswers(stage, answers) {
+  if (Object.entries(answers).every(([key, value]) => state[key] === value)) return;
+  Object.assign(state, answers);
+  state.reached = Math.min(state.reached, stage + 1);
+  state.chosen = null;
+  state.adjustment = '';
+  state.preferred = null;
+}
+const format = date => new Intl.DateTimeFormat('en', {dateStyle:'medium'}).format(date);
+const iso = date => [date.getFullYear(), String(date.getMonth()+1).padStart(2,'0'), String(date.getDate()).padStart(2,'0')].join('-');
+function availableDates(until, schedule = state.schedule) {
+  const limit = Math.round((new Date(until + 'T12:00:00') - start) / dayMs);
+  const dates = [];
+  for (let i=0; i<=limit; i++) {
+    const date = new Date(start);
+    date.setDate(start.getDate()+i);
+    if (schedule === 'Every day' || (date.getDay() >= 1 && date.getDay() <= 5)) dates.push(date);
+  }
+  return dates;
+}
+function estimatedFinish(hours) {
+  const candidate = new Date(start);
+  candidate.setDate(start.getDate() + Math.ceil(hours / Number(state.daily)) * 2 + 2);
+  return availableDates(iso(candidate))[Math.ceil(hours / Number(state.daily))-1];
+}
+function shell(title, subtitle, html) {
+  stepList.innerHTML = stages.map((stage, i) => {
+    const current = i === state.stage ? ' aria-current="step"' : '';
+    if (i > state.reached) return '<li>' + stage + '</li>';
+    return '<li><button type="button" data-stage="' + i + '"' + current + '>' + stage + '</button></li>';
+  }).join('');
+  setText('save-status', saveProfile());
+  screen.innerHTML = '<p class="eyebrow">Step ' + (state.stage+1) + ' of 6 · ' + stages[state.stage] + '</p><h1 id="heading" tabindex="-1"></h1><p class="lede" id="subtitle"></p>' + html;
+  screen.querySelector('h1').textContent = title;
+  screen.querySelector('#subtitle').textContent = subtitle;
+  screen.querySelector('h1').focus();
+}
+function go(stage) {
+  state.stage = stage;
+  state.reached = Math.max(state.reached, stage);
+  render();
+}
+const on = (id, listener) => document.getElementById(id).addEventListener('click', listener);
+const submit = listener => screen.querySelector('form').addEventListener('submit', event => {event.preventDefault(); listener(new FormData(event.currentTarget));});
+const back = stage => on('back', () => go(stage));
+const actions = (label, secondary = 'Back') => '<div class="actions"><button>' + label + '</button><button type="button" class="secondary" id="back">' + secondary + '</button></div>';
+function fill(id, value) {document.getElementById(id).value = value;}
+function setText(id, value) {document.getElementById(id).textContent = value;}
+function confirmReplacement() {
+  return (!state.goal && state.reached === 0)
+    || window.confirm('Replace the profile and plan saved in this browser?');
+}
+function demo(infeasible) {
+  if (!confirmReplacement()) return;
+  state = {...fresh(), goal:'Move from operations into an analytics role',
+    deadline:infeasible ? '2027-01-15' : '2027-03-12', daily:infeasible ? '0.5' : '1'};
+  go(1);
+}
+function render() {
+  switch (state.stage) {
+    case 0:
+      shell('What would you like to achieve?', 'Start with the change you want. Next, we’ll ask for a CV to understand where you’re starting.', `
+        <form><label for="goal">Your career goal · Question 1 of up to 10</label>
+        <textarea id="goal" name="goal" required placeholder="I want to change careers and explore roles that use my experience…"></textarea>
+        <div class="actions"><button>Continue to CV</button></div></form>
+        <div class="note"><strong>Try a fictional scenario</strong><p class="hint">Both demos use the same operations CV. The tight-deadline demo shows what happens when the goal is infeasible.</p>
+        <div class="actions"><button class="secondary" id="regular">Use sample goal</button><button class="secondary" id="tight">Try a tight deadline</button></div></div>`);
+      fill('goal', state.goal);
+      submit(data => {const goal = data.get('goal').trim(); if (goal) {updateAnswers(0, {goal}); go(1);} else document.getElementById('goal').focus();});
+      on('regular', () => demo(false)); on('tight', () => demo(true));
+      break;
+    case 1:
+      shell('Add a CV', 'A CV gives us context for follow-up questions. This demo uses a fictional profile for its recommendations.', `
+        <form><label for="file">Choose a CV file</label><input type="file" id="file" accept=".pdf,.doc,.docx,.txt">
+        <p class="hint">The browser shows the file name in this demo. The file contents stay on your device.</p>
+        <p id="selected" role="status"></p><p id="notice" class="error" role="alert"></p>
+        <button class="secondary" id="sample" type="button">Use fictional CV</button>${actions('Continue to follow-ups')}</form>`);
+      setText('selected', state.cv);
+      let selectedCv = state.cv;
+      const selectCv = name => {selectedCv = name; setText('selected', name); setText('notice','');};
+      document.getElementById('file').addEventListener('change', event => {if (event.target.files[0]) selectCv(event.target.files[0].name);});
+      on('sample', () => selectCv('Alex Morgan · Operations coordinator'));
+      submit(() => {
+        if (!selectedCv) return setText('notice','Choose a file or use the fictional CV.');
+        updateAnswers(1, {cv:selectedCv});
+        go(2);
+      });
+      back(0);
+      break;
+    case 2:
+      shell('Tell us what fits your life', 'The fictional profile has operations experience, recurring reporting, and stakeholder coordination. Next, we’ll check one scheduling assumption.', `
+        <form><label for="focus">What kind of work interests you most? · Question 2</label>
+        <input id="focus" name="focus" placeholder="For example, finding patterns in data">
+        <div class="row"><div><label for="deadline">When do you want to be ready? · Question 3</label>
+        <input type="date" id="deadline" name="deadline" min="2027-01-11" max="2032-01-11" required></div>
+        <div><label for="daily">How many hours can you spend per day? · Question 4</label>
+        <input type="number" id="daily" name="daily" min="0.25" max="12" step="0.25" required></div></div>
+        <p class="hint">This fictional session starts on ${format(start)}.</p>${actions('Review assumptions')}</form>`);
+      fill('focus', state.focus);fill('deadline',state.deadline);fill('daily',state.daily);
+      submit(data => {updateAnswers(2, Object.fromEntries(data)); go(3);});
+      back(1);
+      break;
+    case 3:
+      shell('Review the scheduling assumption', 'We’ll use this to estimate what fits before your deadline. Reviewing an assumption is separate from intake.', `
+        <form><fieldset><legend>When can you use your daily study time?</legend>
+        <label><input type="radio" name="schedule" value="Weekdays only" required> Weekdays only <span class="badge">Assumed</span></label>
+        <label><input type="radio" name="schedule" value="Every day"> Every day</label></fieldset>
+        <p class="hint">Four questions asked out of a maximum of ten.</p>${actions('Compare directions')}</form>`);
+      screen.querySelectorAll('[name=schedule]').forEach(input => input.checked = input.value === state.schedule);
+      submit(data => {updateAnswers(3, {schedule:data.get('schedule')}); go(4);});
+      back(2);
+      break;
+    case 4:
+      directions();
+      break;
+    case 5:
+      plan();
+      break;
+  }
+}
+function directions() {
+  const capacity = availableDates(state.deadline).length * Number(state.daily);
+  const preferred = state.preferred === null ? 0 : state.preferred;
+  const requested = tracks[preferred];
+  if (capacity < requested.hours && !state.adjustment) {
+    const replacement = tracks[1];
+    const suggested = capacity >= replacement.hours && preferred !== 1;
+    shell('Your goal needs more time', 'Review the gap and decide whether to change the goal or keep it and adjust your constraints.', `
+      <div class="note warning"><h2>${requested.name} exceeds your time budget</h2><p>You have ${capacity} hours before the deadline. The demo estimates ${requested.hours} hours to prepare for this direction.</p>
+      <p><strong>If you keep the goal:</strong> at ${Number(state.daily)} hours per day on your selected schedule, aim for ${format(estimatedFinish(requested.hours))} or later.</p></div>
+      <div class="card"><h2>Consider a nearby goal</h2><p>Prepare for a reporting specialist role by building a reporting portfolio. It uses your existing experience and takes an estimated ${replacement.hours} hours.${suggested ? ' It fits your current time budget.' : ' It needs a revised deadline of ' + format(estimatedFinish(replacement.hours)) + ' at your current pace.'}</p></div>
+      <div class="actions"><button id="accept">${suggested ? 'Explore the suggested goal' : 'Explore this goal with the revised date'}</button><button class="secondary" id="keep">Keep my original goal</button></div>
+      <form id="constraints" hidden><div class="row"><div><label for="newDeadline">Revised target date</label><input type="date" id="newDeadline" name="deadline" min="2027-01-11" max="2032-01-11" required></div><div><label for="newDaily">Revised hours per day</label><input type="number" id="newDaily" name="daily" min="0.25" max="12" step="0.25" required></div></div><div class="actions"><button>Recheck feasibility</button></div></form>
+      <div class="actions"><button type="button" class="secondary" id="back">Back to assumptions</button></div>`);
+    on('accept', () => {state.adjustment='You chose to explore the reporting specialist direction.';state.preferred=1;if (!suggested) state.deadline=iso(estimatedFinish(replacement.hours));render();});
+    on('keep', () => {document.getElementById('constraints').hidden=false;fill('newDeadline',state.deadline);fill('newDaily',state.daily);document.getElementById('newDeadline').focus();});
+    submit(data => {updateAnswers(3, Object.fromEntries(data));render();});
+    back(3);
+    return;
+  }
+  const feasible = tracks.map((track, index) => ({track,index})).filter(({track}) => track.hours <= capacity);
+  const order = [...feasible].sort((a,b) => Number(b.index===preferred)-Number(a.index===preferred));
+  shell('Choose a career direction', 'Compare the fit and effort. Once you choose, we’ll show the full dated plan.', `
+    <p id="goalContext" class="note"></p>${state.adjustment ? '<p class="note" id="adjustment"></p>' : ''}
+    <form><fieldset><legend>Available directions</legend>${order.map(({track,index}, position) => `
+      <label class="card option"><input type="radio" name="direction" value="${index}" required ${index===state.chosen?'checked':''}>
+      <strong>${track.name}</strong> ${position===0?'<span class="badge">Recommended</span>':''}
+      <p>${track.fit}</p><p>${track.hours} hours estimated · Ready by ${format(estimatedFinish(track.hours))} at your current pace.</p>
+      <p class="hint">What it takes · ${track.tasks.slice(0,3).map(task=>task[0]).join(', ')}.</p></label>`).join('')}</fieldset>${actions('See full plan')}</form>`);
+  setText('goalContext', (state.adjustment ? 'Prepare for a reporting specialist role' : state.goal) + ' · ' + state.daily + ' hours per day on your schedule · Target ' + format(new Date(state.deadline+'T12:00:00')));
+  if (state.adjustment) setText('adjustment', state.adjustment + ' Deadline for this comparison: ' + format(new Date(state.deadline+'T12:00:00')) + '.');
+  submit(data => {state.chosen=Number(data.get('direction'));go(5);});
+  back(3);
+}
+function plan() {
+  const track=tracks[state.chosen];
+  const dates=availableDates(state.deadline);
+  let hours=0;
+  const tasks=track.tasks.map(([title,effort,criterion])=>{
+    hours+=effort;
+    return {title,effort,criterion,date:dates[Math.ceil(hours / Number(state.daily))-1]};
+  });
+  const groups=['Build foundations', 'Create a work sample', 'Get ready to apply'];
+  shell('Your full career plan', 'All milestones and actions are shown below. Each action has a finish date, an effort estimate, and a definition of done.', `
+    <div class="note"><h2>${track.name}</h2><p>${track.hours} hours total · Planned finish ${format(tasks.at(-1).date)} · Target ${format(new Date(state.deadline+'T12:00:00'))}</p>
+    <strong>First action · ${tasks[0].title}</strong><div>${tasks[0].effort} hours total across study days · Due ${format(tasks[0].date)}</div></div>
+    ${groups.map((group,index)=>{const entries=tasks.slice(index*2,index*2+2);return `<section class="card"><p class="hint">Milestone · ${format(entries[1].date)}</p><h2>${group}</h2>
+    <ul class="tasks">${entries.map(task=>`<li><strong>${task.title}</strong><small>${task.effort} hours · Due ${format(task.date)}</small><span>Done when you ${task.criterion[0].toLowerCase()+task.criterion.slice(1)}</span></li>`).join('')}</ul></section>`;}).join('')}
+    <div class="actions"><button class="secondary" id="back">Back to directions</button></div>`);
+  back(4);
+}
+stepList.addEventListener('click', event => {
+  const button = event.target.closest('button[data-stage]');
+  if (button) go(Number(button.dataset.stage));
+});
+on('restart', () => {
+  if (!confirmReplacement()) return;
+  state = fresh();
+  render();
+});
+render();
+</script>
+</body>
+</html>

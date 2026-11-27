@@ -1,3 +1,5 @@
 /.agents/
 /_bmad/
 /.idea/
+
+/config/ai.toml

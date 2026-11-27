@@ -1,0 +1,4 @@
+# Copy this template to config/ai.toml and add your own API key there.
+# Keep the example key empty. The local service will read the private file.
+[ai]
+api_key = ""

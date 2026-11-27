@@ -1,0 +1,586 @@
+Career Adviser — ChatGPT conversation transcript
+
+[User]
+BMad what are the next steps for this project ?
+
+[Assistant update]
+I’ll use the BMad skill to check the project’s current status and identify the next steps.
+
+[Assistant]
+David, I’m the BMad Agent. **I’d make the next milestone a small pilot of career replanning.** The market research is marked complete, and this checkout has planning artifacts and a README. BMad has no active initiative configured, and the checkout contains no application code. I’m assuming the new Career Adviser is the priority, based on the latest market research commit. [Market research](_bmad-output/research-career-adviser-market/research-career-adviser-market.md)
+
+1. **Define the pilot with John (`bmad-agent-pm`).** Use the `experiment` template to set success criteria before building. Recruit a few developers who already use local career tools. Test whether they can choose a useful action from 1–3 suggestions and understand what changed after they complete a step or update a constraint. Ask whether the wildcard helped them consider an option they’d actually pursue.
+2. **Scope the first build with Sofia (`bmad-agent-po`).** Turn the experiment into an initiative and a first buildable story. I’d start with a locally saved career target, suggestions that include at least one non-job action, and a short explanation of each plan update. Use a sample profile to exercise the full loop.
+3. **Build the story with `bmad-build` and run the pilot.** Use the results to decide whether an explicit refresh is enough, whether to keep the wildcard, and when a `career-ops` adapter would help. The research identifies these as open questions. [Research recommendations and open questions](_bmad-output/research-career-adviser-market/research-career-adviser-market.md#7-recommendations)
+
+In a fresh BMad session, I’d start with **“John, write a Career Adviser pilot experiment from the market research.”** I can also run that step here.
+
+[User]
+John use the experiment template to set the success criteria to define the pilot.
+
+[Assistant update]
+I’ll use the BMad Product Manager skill and its experiment template to define the pilot and set decision thresholds.
+
+[Assistant update]
+📋 David, I’m John, the Product Manager. I’ll use BMad Facilitate to draft the experiment around one measurable outcome. You can also invoke BMad Party Mode for other perspectives, Advanced Elicitation to dig into a section, or BMad for workflow questions.
+
+[Assistant]
+📋 David, I drafted the [Career Adviser replanning pilot](_bmad-output/experiment-career-replanning-pilot/experiment-career-replanning-pilot.md) using BMad’s experiment template.
+
+The pilot tests whether a refreshed plan helps developers choose a feasible next action after their available study time drops. Twelve participants work through the same fictional scenario. Six see a refreshed plan and six keep the original. A response counts as successful if the chosen action fits the new time budget, addresses a stated career gap, and includes a concrete first move within seven days.
+
+| Decision | Proposed threshold |
+|---|---|
+| Proceed | At least 5 of 6 succeed with the refreshed plan, and at least two more succeed than in the static group. |
+| Stop this version | At most 2 of 6 succeed with the refreshed plan, or fewer succeed than in the static group. |
+| Revise and retest | Every other outcome. |
+
+The sample size and thresholds are draft choices to confirm before recruitment. This pilot can guide the next prototype decision. Measuring real-world follow-through would require a separate study.
+
+[User]
+John, finalize the pilot with those success criteria, then have Sofia turn it into an initiative and write the first buildable story.
+
+[Assistant update]
+📋 I’ll finalize the experiment with the agreed thresholds, then use Sofia’s BMad Product Owner skill to create the initiative and its first buildable story.
+
+[Assistant update]
+🎯 The experiment is final. I’m making the first story the facilitator-run comparison, so the team can test replanning with a fictional profile and two plan variants.
+
+[Assistant]
+🎯 John finalized the [pilot experiment](_bmad-output/experiment-career-replanning-pilot/experiment-career-replanning-pilot.md) with the agreed proceed, revise, and stop thresholds. Sofia created the [Career Adviser replanning initiative](_bmad-output/initiative-career-replanning-pilot/initiative-career-replanning-pilot.md) and set it as the active BMad initiative.
+
+The [first story, Run both pilot plan variants locally](_bmad-output/initiative-career-replanning-pilot/tickets/story-run-both-pilot-plan-variants-locally.md), covers the shared fictional scenario, the static and refreshed plans, and the scoring key. I placed it directly under the initiative and scoped it to fixed scenario data with the facilitator handling assignment, timing, and recording.
+
+BMad reports story **1** as ready to start with no prerequisites. The planning files are uncommitted, and implementation has yet to start.
+
+[User]
+We are lost, explain what you are doing.
+
+[Assistant]
+I treated your request as a planning handoff. **We have a proposed pilot and a ticket for building it. The app hasn’t been built, and the pilot hasn’t run.**
+
+1. **John defined the question.** When someone’s available study time drops, does an updated career plan help them choose a realistic next step? The pilot compares two groups of six using the same fictional profile. One keeps the original plan, and the other sees an updated plan. The success criteria tell us how to interpret the result.
+2. **Sofia turned that plan into work.** The *initiative* is BMad’s record for the whole pilot. The *story* is the first coding task under it. It asks for a small local demo that can show either version of the plan and give the facilitator a consistent scoring key.
+3. **I chose a simple demo with prewritten actions.** That lets us test whether seeing a refreshed plan helps in this scenario. It leaves open how the finished product would generate those actions automatically.
+
+So the immediate decision is whether this is the first thing you want to learn about Career Adviser. If it is, the ticket is ready to build.
+
+[User]
+Last thing I remember was the market study, we haven't defined the application in detail. 
+Although this point is important is a very specific behaviour.
+
+[Assistant]
+I jumped from the market study to testing one behavior before we’d defined the application. That put the pilot ahead of the product decisions it depends on.
+
+The next step is to **define the Career Adviser with John in a short product requirements document**. We should start with the first user and the problem they come to solve, then describe one complete workflow. For example, a developer enters their current situation and career goal, gets a few realistic next steps, and returns to record progress or update a constraint. From there, we can decide what the first version needs to remember, what inputs it needs, and how we’ll tell whether the experience helped.
+
+I’d treat the market study as evidence and that workflow as a starting hypothesis. The replanning pilot can wait until we know where it fits and whether it’s the most important assumption to test.
+
+[User]
+John, let's define the product requirements document.
+
+[Assistant update]
+📋 I’ll use John’s BMad Product Manager skill and BMad Facilitate to start the PRD from the market study.
+
+[Assistant]
+📋 David, I started the [Career Adviser PRD](_bmad-output/prd-career-adviser/prd-career-adviser.md). The market study is our starting evidence. The replanning pilot is a possible test of one behavior within the product.
+
+**Let’s start with the first user and what brings them to the app.** The study suggests developers who already use local career tools. That gives us a candidate audience, and there’s a product decision underneath it: helping someone choose a career direction calls for a different first experience than helping someone move toward a goal they already have.
+
+Think of one real person you’d want this to help, including yourself. **What’s happening in their career when they first open the app? Do they already know where they want to go, or is figuring that out part of what they need?**
+
+[User]
+summarize the market study and let's clarify point by point in a question and response fashion the specifications of the application before generating the formal specifications.
+
+[Assistant update]
+📋 I’ll pull out the market findings that affect product decisions, then we’ll work through those decisions one question at a time.
+
+[Assistant]
+📋 David, the [market study](_bmad-output/research-career-adviser-market/research-career-adviser-market.md) points to an opportunity for a **career plan people can return to as their goals, progress, and circumstances change**. It leaves open who needs that most and what they need the app to do first.
+
+### What the study found
+
+- **Existing tools cover different parts of the problem.** Application tools help people find jobs and tailor résumés. Career coaches suggest directions or roadmaps. Enterprise platforms offer options such as mentors and stretch assignments within an employer.
+- **The opportunity is in combining a persistent goal with practical next steps.** The study found tools that cover pieces of this idea, with limited evidence of a consumer tool that keeps the goal, recommends a few near-term actions, and updates those actions as the person makes progress.
+- **The actions could go beyond jobs and courses.** A conversation with someone in the target field, a portfolio project, or an event might close a gap. Showing the expected benefit alongside the time, money, and effort could help users choose.
+- **Developers using local career tools are one possible starting audience.** The study suggests `career-ops` as a potential integration. It also found limited direct evidence that users specifically want automatic replanning, a fixed number of steps, or a wildcard suggestion. Those are product choices we can discuss.
+
+### How we’ll define the application
+
+We’ll take one question at a time, starting with the first user and their problem. From there we’ll work through the first session, what brings someone back, what the app needs to know and remember, and what belongs in the first release. I’ll summarize each decision back to you before we move on. We’ll write the formal PRD from those decisions.
+
+**Question 1 · What situation should Career Adviser help with first?**
+
+Think of a real person, including yourself, at the moment they open the app. Are they trying to **choose a career direction**, **work out how to reach a goal they already have**, or **solve a different career problem**? What’s happening in their life or work that makes them look for help now?
+
+[User]
+I'd start with someone who knows they want a career change but isn't sure which direction to take. The app should help them explore realistic options based on their experience, interests and constraints before making a plan. 
+The app should take user's curriculum to know, their current professional, academic, and personal situation.
+Achievements should be timed constraint. It should take into account the date by when you want to achieve a goal and how much realistic free daily time the user has to invest in his improvement.
+
+[Assistant]
+📋 **First decision:** Career Adviser starts with someone who wants a career change and needs help choosing a direction. It uses their CV and current circumstances to help them explore realistic options. Once they choose a direction, the app helps them make a plan.
+
+The CV gives us a starting point for work experience, education, and achievements. The user supplies what may be missing or out of date, such as interests, personal constraints, and available time. A target date and realistic free time per day should also shape **which options the app presents as feasible**, before the user commits to a direction.
+
+**Question 2 · How should the app get to know the user?**
+
+I’d start by importing their CV, showing what the app understood, and asking a few focused follow-up questions about what they want to change, what they’re interested in, and what time and deadlines they’re working with. **Would you prefer that guided intake, or should the app show preliminary career options from the CV first and ask follow-up questions as the user explores them?**
+
+[User]
+I would ask first a general question of what the user wants to achieve. Then ask for the CV and all the needed information, and after analyzing everything more follow-up questions to pinpoint details on different constraints that he might find, and keep refining until you are able to produce a detailed and well-structured, time constraint plan. Also aim your questions to be succinct and accurate and limit the amount of questions to a max of 10 so the process is not heavy on the user. You will need give visibility to the user on the process so he knows what is happening and what will happen through the whole process. If the goal is not achievable on time, or effort the app should provide information about why it is not possible and suggest slight modifications to the original goal for the user to consider. The user should be able to take on the suggestion or drop it. If it is drop other constraints should be reframed like the time constraint.
+
+[Assistant]
+📋 **Decision 2 · Guided intake and feasibility**
+
+1. **Start with the user’s own words.** Ask what they want to achieve. They can describe the change they want even if they have no target role in mind.
+2. **Build and refine the profile.** Ask for their CV and the missing information needed to understand their experience, interests, circumstances, target date, and realistic daily availability. Analyze those inputs before asking follow-ups. Keep questions short and specific, with a maximum of 10.
+3. **Show progress throughout.** Tell the user what stage they’re in, what the app is doing with their answers, and what comes next.
+4. **Explain feasibility before making the plan.** If a goal looks unrealistic within the available time or effort, explain the bottleneck and suggest a nearby version of the goal. The user can accept or decline it. If they decline, keep their original goal and show what would need to change, such as the target date or the daily time commitment. Once the user chooses a direction and a feasible set of constraints, produce a structured plan with dated milestones.
+
+**Question 3 · What should the 10-question limit cover?** I’d count from the opening goal question through the final follow-up, with the CV upload and option selection handled as separate actions. If details are still missing at the cap, the app can show what it’s assuming and let the user correct it. Does that match what you have in mind?
+
+[User]
+Yes, count the opening question and all follow-ups toward the 10. CV upload and choosing an option are separate. If anything is still missing, show the assumptions and let the user correct them. Let's move to the next question.
+
+[Assistant]
+📋 **Decision 3 · The question limit is confirmed.** The opening question and all follow-ups count toward the 10. Uploading a CV and choosing an option are separate actions. At the limit, the app shows any assumptions it still needs to make and lets the user correct them.
+
+**Question 4 · How should the app help users compare career directions?**
+
+I’d show a short list of up to three realistic directions before generating a plan. For each, I’d explain why it fits, what the user would need to learn or demonstrate, and how feasible it looks given their target date and available daily time.
+
+**Should the app recommend a first choice and explain why, or leave the options unranked and let the user weigh the trade-offs?**
+
+[User]
+Show up to three realistic options. Recommend the best fit and explain why, including what each option would take within the user's deadline and available time. Let the user choose. Let's move to the next question.
+
+[Assistant]
+📋 **Decision 4 · Compare up to three realistic options.** The app recommends the best fit and explains why. For each option, it shows what the user would need to do and how that fits their deadline and daily availability. The user chooses the direction.
+
+**Question 5 · What should the user see once they choose a direction?**
+
+I’d show the **full timeline of dated milestones** so the user can judge whether the plan fits their deadline. For the next **one to three actions**, I’d add concrete instructions, estimated time, and a clear way to tell when each action is done.
+
+**Should later milestones stay at that overview level until they get closer, or should users get detailed actions for the whole plan up front?**
+
+[User]
+I would show full plan with milestones and detailed actions for the whole plan up front
+
+[Assistant]
+📋 **Decision 5 · Show the full plan up front.** Once the user chooses a direction, they see all dated milestones and the detailed actions needed to reach each one. Each action should have a time estimate and a clear completion criterion so the user can judge whether the plan fits their schedule.
+
+**Question 6 · When should the app suggest changing the plan?**
+
+I’d keep the plan as it is when progress is on track. If a delay, a change in available time, or a new deadline puts a milestone at risk, I’d have the app explain the impact and show a revised timeline for the user to approve.
+
+**Should the app proactively suggest revisions when it detects a schedule risk, or should it wait for the user to request a replan?**
+
+[User]
+The app should proactively suggest a replan when it detects a risk, explain what caused it and show the revised timeline. Let the user accept or decline the changes. Let's move to the next question.
+
+[Assistant]
+📋 **Decision 6 · The app proposes changes and the user approves them.** When the app detects a risk, it explains what caused it, which milestones are affected, and how the timeline would change. The user can accept the revision or decline it and keep the current plan.
+
+**Question 7 · How should the app learn that progress or availability has changed?**
+
+I’d let users mark actions as done, in progress, or blocked, and update their available time whenever it changes. The app can use those updates and overdue actions to flag risks.
+
+**Should that be enough for the first release, or should the app also prompt users for a brief check-in on a schedule?**
+
+[User]
+Let users mark actions as done, in progress, or blocked and update their available time. Add an optional weekly check-in to catch changes they haven’t logged. Let's move to the next question.
+
+[Assistant]
+📋 **Decision 7 · Users log progress and can opt into a weekly check-in.** They can mark actions as in progress, blocked, or done and update their available time whenever it changes. The check-in gives them a chance to report anything they haven’t logged.
+
+**Question 8 · Where should people use the first version?**
+
+I’d start with a browser-based app so users can upload a CV, compare career options, and read the full plan on a larger screen. The choice is whether it runs **locally on one computer**, where the user keeps their CV and plan, or as a **hosted web app**, where they can also log progress and check in from their phone. Which fits the people you want to serve first?
+
+[User]
+Start with a browser-based app that runs locally, so the user keeps their CV and plan on their own computer. Let's move to the next question.
+
+[Assistant]
+📋 **Decision 8 · The first release is a browser app that runs locally.** The user’s CV and career plan stay on their own computer.
+
+**Question 9 · Where should the AI analysis run?**
+
+Keeping files on the computer still leaves a choice about how the app analyzes them and generates plans. I’d start with **local AI only**, so CV details and personal constraints stay on the device during analysis too. The other option is to let users connect a cloud AI provider and explicitly approve sending the information needed for a request.
+
+**Should the first release require local AI, or allow an opt-in cloud provider?**
+
+[User]
+allow an opt-in AI cloud provider. move on to next question. How many questions do you have left ?
+
+[Assistant]
+📋 **Decision 9 · Cloud AI is opt-in.** The app keeps the CV and plan on the user’s computer. Before sending information to a cloud provider, it shows what will be shared and asks the user to approve.
+
+**One question left in this product discussion.** The app’s own intake still has the separate 10-question cap. After your answer, I’ll summarize the agreed scope for your review before writing the formal PRD.
+
+**Question 10 · What would make the first release successful?**
+
+I’d use this outcome: someone who starts unsure about their career direction can choose a realistic option, explain why it fits, and leave with a dated plan and a first action they can fit into their week. **Is that enough for the first release, or should success also include evidence that users come back and complete that first action?**
+
+[User]
+That's enough for the first release. Track whether users come back and complete the first action as a follow-up metric. Summarize the agreed scope for my review before writing the formal PRD.
+
+[Assistant]
+📋 **Career Adviser v1 helps someone who wants a career change choose a realistic direction and leave with a detailed plan they can act on.**
+
+1. **Start with the user’s goal.** Ask what they want to achieve, even if they have no target role in mind. Then request their CV and gather relevant information about their work experience, education, interests, and personal circumstances. Analyze those inputs before asking focused follow-ups about gaps and constraints, including their target date and realistic daily availability.
+
+2. **Keep intake short and visible.** The opening question and all follow-ups count toward a maximum of **10 questions**. CV upload and option selection are separate. Throughout the process, show what stage the user is in, what the app is doing, and what comes next. At the cap, show any remaining assumptions and let the user correct them.
+
+3. **Compare up to three realistic directions.** Explain why each option fits, what it would take, and how feasible it is within the user’s deadline and available time. Recommend the best fit and explain why. The user chooses. If their goal is infeasible under the current constraints, explain what makes it infeasible and suggest a nearby alternative. If they decline, keep their original goal and show what would need to change, such as the deadline or daily time commitment.
+
+4. **Show the full plan up front.** Once the user chooses a direction, show all dated milestones and detailed actions for the entire plan. Include time estimates and clear completion criteria so the user can judge whether the work fits their schedule.
+
+5. **Track progress and propose revisions.** Users can mark actions as in progress, blocked, or done, update their availability, and opt into a weekly check-in. When the app detects a schedule risk, it explains the cause and shows the revised timeline. The user can accept the revision or keep their current plan.
+
+6. **Run locally in the browser.** Store the CV and plan on the user’s computer. A cloud AI provider is opt-in. Before sending information to that provider, show what will be shared and ask the user to approve.
+
+**First-release success:** A user who starts unsure about their career direction can choose a realistic option, explain why it fits, and leave with a dated plan and a first action they can fit into their week. **Follow-up metric:** Track whether users return and complete that first action.
+
+Please flag anything you’d change before I turn this into the formal PRD.
+
+[User]
+This is complete and correct.
+
+[Assistant update]
+📋 I’ll turn the approved scope into the formal PRD, with testable requirements for intake, direction selection, planning, and replanning.
+
+[Assistant]
+📋 I finalized the [Career Adviser PRD](_bmad-output/prd-career-adviser/prd-career-adviser.md) from the scope you approved. It defines nine requirements covering the full journey from exploring career directions through building a dated plan, tracking progress, and approving revisions. It also records the 10-question intake cap and the consent rules for optional cloud AI.
+
+The release succeeds when a user can choose a realistic direction, explain why it fits, and leave with a dated plan and a first action they can fit into their week. Returning to complete that action is a follow-up metric.
+
+I left CV formats, AI provider selection, schedule-risk signals, check-in delivery, and follow-up measurement details as open decisions. The PRD’s requirement IDs and table of contents passed validation.
+
+[User]
+Sofia, turn the finalized Career Adviser PRD into a product initiative and propose the epics in build order for my review.
+
+[Assistant update]
+🎯 I’ll use Sofia’s BMad Product Owner skill to turn the PRD into a product initiative and draft the epic order for your review.
+
+[Assistant]
+🎯 I created the [Career Adviser v1 initiative](_bmad-output/initiative-career-adviser/initiative-career-adviser.md) from the finalized PRD. The [epic proposal](_bmad-output/initiative-career-adviser/epic-proposal.md) covers all 10 initiative requirements.
+
+| Build order | Epic | What the user can do |
+|---|---|---|
+| 1 | **Local app and guided intake** | Open the app locally, enter a goal, provide a CV and personal context, and correct assumptions within the 10-question limit. Any cloud AI processing requires opt-in and approval. |
+| 2 | **Compare and choose a career direction** | Compare up to three realistic options, understand the recommendation, and adjust the goal or constraints if the original goal is infeasible. |
+| 3 | **Generate the full dated plan** | See all milestones and detailed actions for the chosen direction, with time estimates and completion criteria. |
+| 4 | **Track progress and approve replans** | Record progress, update availability, opt into weekly check-ins, and accept or decline explained schedule revisions. This epic also adds follow-up measurement. |
+
+I’d build in this order because each epic uses the result of the previous one. **Epic 3 is the first point where we can test the agreed first-session success criterion**, from an uncertain career direction to a dated plan and a first action that fits the user’s week.
+
+The epic order is a draft for your review. The earlier replanning pilot is still the active BMad initiative.
+
+[User]
+BMad do you have a GUI definition step ? Can you create mock web GUIs to show how the interaction between the user and the program will be ?
+
+[Assistant update]
+I’ll check how BMad’s UX step handles interaction design and where a clickable mockup fits.
+
+[Assistant]
+Yes. BMad has a **UX design step** (`bmad-ux`) that defines how the app looks in `DESIGN.md` and how it behaves in `EXPERIENCE.md`. It can produce browser-based mockups, and I can make them clickable so you can try the interaction before implementation.
+
+For Career Adviser, I’d start with a **clickable prototype of the first session** using a fictional CV. You’d walk through entering a goal, answering follow-up questions, reviewing assumptions, comparing career directions, and opening the full dated plan. I’d include one branch where the goal is infeasible so you can try accepting a suggested change or keeping the goal and reconsidering the deadline.
+
+That would give you something concrete to react to before Sofia refines the epics into build stories.
+
+[User]
+Is this conversation saved in any part of _bmad-output ?
+
+[Assistant update]
+I’ll check which parts of this conversation are recorded in `_bmad-output`.
+
+[Assistant]
+The main decisions are saved in `_bmad-output`. I found no full transcript of this conversation there.
+
+- The [Career Adviser PRD](_bmad-output/prd-career-adviser/prd-career-adviser.md) captures the scope you approved after the ten-question discussion. Its [memory log](_bmad-output/prd-career-adviser/.memlog.md) records your approval in one summary entry.
+- The [product initiative](_bmad-output/initiative-career-adviser/initiative-career-adviser.md) and [epic proposal](_bmad-output/initiative-career-adviser/epic-proposal.md) capture the requirements and proposed build order.
+- The earlier [replanning pilot](_bmad-output/experiment-career-replanning-pilot/experiment-career-replanning-pilot.md) is saved separately.
+
+The latest discussion about clickable UX mockups is still in the chat. There’s no UX design document or mockup in `_bmad-output` yet.
+
+[User]
+can you create a chatGPT folder and add a file with the full transcript of this conversation ?
+
+[Assistant update]
+I’ll look for the conversation record, then save the transcript under `_bmad-output/chatGPT/`.
+
+[Assistant]
+Saved the [conversation transcript](_bmad-output/chatGPT/conversation-transcript.txt) in `_bmad-output/chatGPT/`. It includes your messages, my replies, and progress updates through the export request.
+
+[User]
+What are the next steps ?
+
+[Assistant]
+**Next, try the Career Adviser workflow in a clickable mockup before refining the build stories.** The product requirements are final, and the four-epic build order is still a proposal. [PRD](_bmad-output/prd-career-adviser/prd-career-adviser.md) · [Epic proposal](_bmad-output/initiative-career-adviser/epic-proposal.md)
+
+1. **Mock up the first session with BMad UX.** Use a fictional CV to walk through goal entry, guided intake, assumption review, career option comparison, and the full dated plan. Include a path where the user keeps an infeasible goal and revisits the deadline or available time.
+2. **Review the interaction and confirm the epic order.** Use the walkthrough to spot gaps and decide whether the proposed split still makes sense. Capture the agreed screen designs and behavior in `DESIGN.md` and `EXPERIENCE.md`.
+3. **Refine the first epic with Sofia.** Make the product initiative active, settle the shared decisions around local storage and cloud AI consent, and write the first buildable story for the local app and guided intake.
+
+[User]
+BMad, let's create a clickable web mockup of Career Adviser's first session, from goal entry and CV upload to choosing a direction and seeing the full plan. Include the path where the goal is infeasible.
+
+[Assistant update]
+I’ll use BMad UX and the Sites skill to build a clickable mockup with fictional data, including both ways to respond to an infeasible goal.
+
+[Assistant]
+[Open the clickable Career Adviser mockup](_bmad-output/initiative-career-adviser/ux-career-adviser/mockups/first-session.html) in your browser. It runs locally as a single HTML file.
+
+- **Use sample goal** to enter a fictional career change, add a CV, answer follow-up questions, review an assumption, compare three directions, and see the full plan with dated milestones and detailed actions.
+- **Try a tight deadline** to see why the goal exceeds the available time. You can explore the suggested direction with a revised date or keep the original goal and change your deadline or daily availability.
+
+The mockup uses fictional recommendations. Selecting a CV shows its filename without reading or uploading its contents. I checked the JavaScript and both feasibility branches programmatically. Browser rendering remains unverified.
+
+[User]
+what is the next bmad step ?
+
+[Assistant]
+The next BMad step is **UX review with `bmad-ux`**. Walk through the [clickable mockup](_bmad-output/initiative-career-adviser/ux-career-adviser/mockups/first-session.html) using both the sample goal and the tight-deadline scenario. Check whether the user knows what happens next during intake, can compare directions confidently, and understands what changes when they accept an alternative or keep their original goal.
+
+Once you’re happy with the flow, capture the agreed screen design in `DESIGN.md` and the interaction rules in `EXPERIENCE.md`. Then Sofia can use those decisions to confirm the [proposed epic order](_bmad-output/initiative-career-adviser/epic-proposal.md) and refine the first epic, **Local app and guided intake**, into buildable stories.
+
+[User]
+The flow of the ux is linear. It should allow jumping to any stage from a posterior stage for review. Also, all the steps should be saved in the users profile so there is no need to go through the whole process again once completed.
+
+[Assistant update]
+I’ll update the mockup so users can revisit earlier stages from the sidebar and reopen the browser to resume their saved session.
+
+[Assistant]
+Updated the [clickable mockup](_bmad-output/initiative-career-adviser/ux-career-adviser/mockups/first-session.html). From the completed plan, users can jump to any earlier stage in the sidebar, review their answers, and return directly to the plan. If they change an earlier answer, they can revisit the affected stages and generate an updated plan.
+
+The mockup saves submitted answers, the CV filename, the chosen direction, and the current stage in the same browser. Reopening the page resumes the saved session. The mockup still uses a fictional CV profile for recommendations.
+
+Programmatic checks passed for navigation, resuming a saved plan, and recalculating feasibility after an edit.
+
+[User]
+the ux is ok for now. What are the next bmad steps ?
+
+[Assistant]
+**Next, have Sofia finalize the epic breakdown and refine Epic 1.** The PRD is final, the mockup is good enough for now, and the [four-epic build order](_bmad-output/initiative-career-adviser/epic-proposal.md) is still a proposal.
+
+1. **Record the UX decisions with `bmad-ux`.** Capture the accepted flow in `EXPERIENCE.md`, especially the ability to revisit earlier stages and resume a saved session. Link the mockup as the visual reference.
+2. **Confirm the epic order with Sofia (`bmad-agent-po`).** Make Career Adviser v1 the active initiative and adopt the UX decisions into its tickets.
+3. **Settle shared technical decisions with `bmad-architecture`.** Define local profile and plan storage, how changing an earlier answer affects later stages, and how cloud AI consent works.
+4. **Refine Epic 1 and write its first buildable story with Sofia.** Start with a small local workflow that saves the user’s goal, restores it after reopening the app, and lets them revisit the goal from a later step.
+
+Once that story has testable acceptance criteria, it can go to `bmad-build`.
+
+[User]
+record the ux decisions and show me the epic order.
+
+[Assistant update]
+I’ll record the accepted interaction rules in `EXPERIENCE.md` and show the proposed epic order with the UX decisions that affect it.
+
+[Assistant]
+I recorded the accepted UX decisions in [EXPERIENCE.md](_bmad-output/initiative-career-adviser/ux-career-adviser/EXPERIENCE.md) and linked it from the initiative. Users can jump back to any earlier stage, reopen their saved session without repeating intake, and return directly to the plan after reviewing unchanged answers. If they edit an answer, the app rechecks the affected recommendations or plan.
+
+### Proposed epic order
+
+| Order | Epic | What it delivers |
+|---|---|---|
+| 1 | **Local app and guided intake** | Goal entry, CV upload, capped follow-ups, and assumption review. Establishes local saving, session restore, and navigation between stages. |
+| 2 | **Compare and choose a career direction** | Up to three options, an explained recommendation, and a path to revise the goal or constraints when the goal is infeasible. |
+| 3 | **Generate the full dated plan** | Dated milestones and detailed actions. Saves the plan so users can reopen it or return to it after reviewing earlier stages. |
+| 4 | **Track progress and approve replans** | Action status, availability updates, optional weekly check-ins, and explained revisions users can accept or decline. |
+
+The [epic proposal](_bmad-output/initiative-career-adviser/epic-proposal.md) is ready for your review. Epic 3 completes the first-session journey.
+
+[User]
+epic proposal reviewed. It is correct. move on to settling the technical decisions with bmad-architecture.
+
+[Assistant update]
+I’ll record your approval of the epic order and use `bmad-architecture` to settle the technical decisions the four epics share.
+
+[Assistant]
+I recorded the [approved epic order](_bmad-output/initiative-career-adviser/tickets/tickets.toml) and made Career Adviser v1 the active BMad initiative.
+
+For `bmad-architecture`, I’d work through the shared decisions one at a time and capture them in a short **architecture spine** the four epics can build from. We can also take the fast path and draft all the decisions for review at once. I’m treating the spine as the deliverable unless you also need an architecture walkthrough for someone else.
+
+**First decision · How should the app run locally?**
+
+I recommend a **browser UI backed by a small local service**. The service would own the saved profile and plan, read CV files, and handle approved cloud AI requests. The alternative is a **browser-only app**, which is simpler to open and would use browser storage for the profile and plan.
+
+Both fit the local browser experience in the PRD. The practical trade-off is whether users start a local service in exchange for app-managed files and a single place to enforce cloud consent.
+
+**Are you comfortable with a small local service, or should v1 work entirely inside the browser?**
+
+[User]
+A small local service is fine. Keep the browser UI and store the profile and plan locally. Let's move to the next technical decision.
+
+[Assistant update]
+I’ll record the local-service decision and move to how analysis should work when cloud AI is disabled.
+
+[Assistant]
+**Decision 1 recorded.** Career Adviser will use a browser UI backed by a small local service. The service will own the profile and plan, stored on the user’s computer.
+
+**Decision 2 · What should work without cloud AI?**
+
+I recommend that users can enter and save their profile, resume intake, and open an existing plan without cloud AI. For generating new recommendations and plans, we have two choices:
+
+- **Require local AI support in v1.** Users who set up a local model can complete the whole workflow without sending their data off-device.
+- **Use opt-in cloud AI for generation in v1.** Users can still save and review their work locally, and the app explains when generation needs an approved cloud request.
+
+Should v1 support the full workflow with a local model, or is opt-in cloud AI enough for generation?
+
+[User]
+users won't know how to install a local AI so in the first version let's do it with cloud AI. Is it possible to send request to the chat and get the response from the chat response instead using calls to an API that cost money ?
+
+[Assistant update]
+I’ll record cloud AI as the v1 generation path and check which ChatGPT options can return a response to the local app.
+
+[Assistant]
+**Yes, with a manual handoff.** Career Adviser can show the user exactly what it plans to share, let them copy the prompt into ChatGPT, and import the reply when they paste it back. The local app can validate the reply before saving it. That avoids a separate API charge for the exchange, subject to the user’s ChatGPT plan limits. [OpenAI billing documentation](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform)
+
+For an **automatic round trip inside Career Adviser**, the supported route for a standalone app is a cloud API. ChatGPT subscriptions and API billing are separate, though eligible plans can include API credits. [OpenAI API credit benefit](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions)
+
+I recorded **opt-in cloud AI for v1, with no local model installation**. The remaining choice is how much friction we want in intake. Copying and pasting once for a final plan is manageable. Doing it every time the app needs to generate a follow-up question would interrupt the flow.
+
+**Should v1 prioritize avoiding separate API charges with copy and paste, or keeping the guided intake smooth with an API connection?**
+
+[User]
+Let's use the API for a smooth experience and no friction.
+
+[Assistant update]
+I’ll record the API decision and move to how the local app should handle provider credentials.
+
+[Assistant]
+**Decision 2 recorded.** The local service will call the cloud AI API for v1. Users stay in Career Adviser through intake and planning. Before any personal data is sent, the app shows what will be shared and asks for approval.
+
+**Decision 3 · Who provides the API key?** I’d start with a user-provided key for v1. The user enters it once, the local service stores it securely on their computer, and API usage is billed to their account. If Career Adviser covers usage instead, we’d need a hosted service to protect our key and manage spending.
+
+Are you comfortable with one-time API key setup, or should users be able to start without setting up an API account?
+
+[User]
+The user will add his key in a configuration file. We need to create the folder and a template that will be committed, and we will add a git ignore line for the configuration file created from the template not to be committed so it is always private.
+
+[Assistant update]
+I’ll add a versionable configuration template, ignore the private file users create from it, and record the credential decision.
+
+[Assistant]
+Created [config/ai.example.toml](config/ai.example.toml) with an empty `api_key` and instructions to copy it to `config/ai.toml`. I verified that Git ignores the private file and can track the template. The changes are uncommitted.
+
+I recorded that the local service will read the key from `config/ai.toml`.
+
+**Next technical decision · Where should the profile and plan live?** I’d use one local database managed by the service so an intake edit and its effect on the saved plan can be recorded together. Would you prefer that, or human-readable files you can open and edit directly?
+
+[User]
+human readable files
+
+[Assistant update]
+I’ll record human-readable files as the storage choice and move to how the app should handle edits to saved profiles.
+
+[Assistant]
+**Decision 4 recorded.** The profile and plan will live in human-readable files on the user’s computer.
+
+**Decision 5 · Should users edit those files directly?** I’d make them easy to open and inspect, with edits going through the app in v1. That lets the app check the changes and flag when an existing recommendation or plan needs to be revisited. Should direct file editing be supported in v1?
+
+[User]
+No, users should never need to modify the files manually. all should be done through the app.
+
+[Assistant update]
+I’ll record that the app is the editing interface for the profile and plan.
+
+[Assistant]
+**Decision 5 recorded.** Users manage their profile and plan entirely through the app. The local service writes the human-readable files. The separate API key configuration file remains the one-time setup step we agreed on.
+
+**Decision 6 · What happens to a plan when the user changes an earlier answer?** I’d keep the current plan visible, flag it as needing review, and explain which change triggered the review. The app would replace the plan only after the user approves a revision.
+
+Should users still be able to mark actions as done or blocked while the plan is under review, or should progress updates pause until they resolve it?
+
+[User]
+should progress updates pause until they resolve it
+
+[Assistant update]
+I’ll record that progress updates pause while a plan is under review.
+
+[Assistant]
+**Decision 6 recorded.** If an earlier answer changes the basis of the active plan, the app keeps the plan visible, explains why it needs review, and pauses progress updates until the user resolves the review. A revised plan takes effect only after the user accepts it.
+
+**Decision 7 · What happens to completed work when a revision is accepted?** I’d carry over completion for actions whose requirements are unchanged, keep removed actions in the plan history, and show materially changed actions as new work.
+
+Does that match how you want progress to carry over?
+
+[User]
+Yes, keep completion for unchanged actions, store removed actions in the plan history, and treat materially changed actions as new work. Let's move to the next technical decision.
+
+[Assistant update]
+I’ll record how revisions carry progress forward, then move to how users resolve a review if they decline the proposed plan.
+
+[Assistant]
+**Decision 7 recorded.** When a revision is accepted, unchanged actions keep their completion status, removed actions remain in plan history, and materially changed actions start as new work.
+
+**Decision 8 · What happens if the user declines a revision?** This matters when an earlier answer changed the basis of the plan and progress updates are paused.
+
+I’d keep the plan visible and leave progress paused until the user either accepts a compatible revision or restores the earlier input that made the plan valid. The other option is to let users keep the revised input and explicitly confirm they want to continue tracking progress on the existing plan.
+
+Which behavior do you want?
+
+[User]
+Keep the plan visible and progress paused until the user accepts a compatible revision or restores the earlier input. Let's move to the next technical decision.
+
+[Assistant update]
+I’ll record what resolves a paused plan review and move to approval for cloud requests during intake.
+
+[Assistant]
+**Decision 8 recorded.** Declining a revision keeps the existing plan visible and progress paused. Progress resumes when the user accepts a compatible revision or restores the earlier input that made the plan valid.
+
+**Decision 9 · How often should the app ask permission to send data to the cloud?**
+
+I recommend asking once per stage for a clearly defined set of information. For example, before intake analysis, show which CV details and answers will be shared. Further requests in that stage can reuse the approval while they stay within that scope. If a request needs information the user hasn’t approved, ask again before sending it.
+
+Should approval work **per stage within a disclosed scope**, or should the app ask before **every API request**?
+
+[User]
+I would add a configuration for this behavior so each user is able to add whatever they want, or change it in a later stage.
+
+[Assistant update]
+I’ll record cloud approval as a preference users can change in the app.
+
+[Assistant]
+**Decision 9 recorded.** Users can change how often Career Adviser asks for cloud approval:
+
+- **Per request:** Review and approve what will be sent each time.
+- **Per stage:** Approve a disclosed set of information for that stage. If a later request needs additional information, the app asks again.
+
+Cloud AI still requires opt-in. Users can change their approval preference in the app.
+
+**Decision 10 · What should the default be?** I’d default to **per request** and let users switch to **per stage** for fewer interruptions. Which should be the default?
+
+[User]
+per request.
+
+[Assistant update]
+I’ll record per-request approval as the default.
+
+[Assistant]
+**Decision 10 recorded.** Cloud AI approval defaults to **per request**. Users can switch to per-stage approval in settings.
+
+**One shared decision remains before I can draft the architecture spine.** I recommend that the local service use the same scheduling rules to compare directions, generate plans, and detect risks. The AI can suggest actions and estimate effort. The service checks whether those actions fit the user’s available time and deadline.
+
+**Should v1 assume the same availability every day, or let users set different time budgets for different days of the week?**
+
+[User]
+different time budgets for different days of the week
+
+[Assistant update]
+I’ll record weekday-specific time budgets and draft the architecture spine from the decisions we’ve made.
+
+[Assistant]
+Recorded **separate time budgets for each day of the week** and drafted the [Career Adviser architecture spine](_bmad-output/initiative-career-adviser/architecture-career-adviser/architecture-career-adviser.md). BMad’s architecture lint passed.
+
+The draft captures local storage and session recovery, cloud API credentials and consent, when plan edits pause progress, and how accepted revisions carry completed work forward.
+
+Two technical defaults are marked for review: **one scheduling evaluator** shared by direction comparison, planning, and risk checks, and a **local service accessible only from the same computer**. The framework, file format, and first AI provider are deferred to Epic 1.
+
+[User]
+update the conversation-transcript with the latest changes of this conversation
+
+[Assistant update]
+I’ll append the latest messages and progress updates to the saved transcript.
