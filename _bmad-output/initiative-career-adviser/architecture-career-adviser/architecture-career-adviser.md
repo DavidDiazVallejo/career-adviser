@@ -5,9 +5,9 @@ purpose: build-substrate
 altitude: feature
 paradigm: layered
 scope: Shared contracts across the four Career Adviser v1 epics
-status: draft
+status: final
 created: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-01
 binds: [R1, R2, R3, R4, R5, R6, R7, R8, R9, R10]
 sources:
   - _bmad-output/initiative-career-adviser/initiative-career-adviser.md
@@ -48,11 +48,11 @@ flowchart LR
 - **Prevents:** New data, changed settings, or a new stage silently inheriting an old approval.
 - **Rule:** Require opt-in and disclose the information to be sent. Default to per-request approval. If the user chooses per-stage approval, limit it to the disclosed information in that stage. Requests outside the active approval scope require fresh approval. Enforce the policy in the local service immediately before transmission. Users can change the policy in the app.
 
-### AD-4 — One calendar for feasibility and planning
+### AD-4 — One calendar for feasibility and planning [ADOPTED]
 
 - **Binds:** R4–R8; direction comparison, planning, and progress.
 - **Prevents:** A recommendation being called feasible under a different schedule from the one used to create or revise its plan.
-- **Rule:** Represent availability as a separate time budget for each day of the week and evaluate it against the user's target date. [ASSUMPTION] Use one deterministic evaluator in the local service for feasibility, plan validation, and schedule-risk checks. Treat AI estimates and proposed actions as inputs. The service decides whether they fit.
+- **Rule:** Represent availability as a separate time budget for each day of the week and evaluate it against the user's target date. Use one deterministic evaluator in the local service for feasibility, plan validation, and schedule-risk checks. Treat AI estimates and proposed actions as inputs. The service decides whether they fit.
 
 ### AD-5 — Review gate for stale plans [ADOPTED]
 
@@ -71,7 +71,7 @@ flowchart LR
 | Concern | Convention |
 | --- | --- |
 | Profile edits | Submit edits through the local service. Use relevant saved inputs when deciding whether a plan needs review. |
-| Local deployment | [ASSUMPTION] Serve the app on the loopback interface. The local service is the only component that calls the cloud AI provider. |
+| Local deployment | Bind the local service only to loopback addresses so the app is reachable only from the same computer. The local service is the only component that calls the cloud AI provider. |
 | First-action measurement | Use the recorded issuance and action completion history so a later revision does not erase the original follow-up evidence. Leave external reporting and observation windows to the measurement decision. |
 
 ## Capability → Architecture Map

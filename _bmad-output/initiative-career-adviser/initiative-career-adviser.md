@@ -2,7 +2,7 @@
 type: initiative
 title: Career Adviser v1
 sources: [_bmad-output/prd-career-adviser/prd-career-adviser.md]
-companions: [_bmad-output/initiative-career-adviser/ux-career-adviser/EXPERIENCE.md]
+companions: [_bmad-output/initiative-career-adviser/ux-career-adviser/EXPERIENCE.md, _bmad-output/initiative-career-adviser/architecture-career-adviser/architecture-career-adviser.md]
 risk: medium
 ---
 
@@ -51,6 +51,8 @@ V1 covers the local browser workflow. Hosted use, cross-device access, and autom
 - prd — _bmad-output/prd-career-adviser/prd-career-adviser.md, Features and requirements, Rules, MVP scope, Success metrics, and Open questions
 
 - experience — _bmad-output/initiative-career-adviser/ux-career-adviser/EXPERIENCE.md, first-session interaction rules
+
+- architecture — _bmad-output/initiative-career-adviser/architecture-career-adviser/architecture-career-adviser.md, AD-1 through AD-6
 
 ## Notes
 

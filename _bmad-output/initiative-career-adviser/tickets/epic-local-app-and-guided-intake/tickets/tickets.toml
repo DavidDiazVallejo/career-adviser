@@ -1,0 +1,54 @@
+[[entry]]
+id = 1
+type = "story"
+title = "Save and resume a goal locally"
+description = "Start the loopback-only service, enter a goal in the browser, and persist it in a human-readable profile."
+verify = "Restart the service and reopen with browser storage cleared. The goal and current stage return."
+covers = ["R1", "R3", "R4"]
+after = []
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Capture CV and career constraints"
+description = "Collect CV, current career context, target date, and seven daily availability budgets. Let users revisit and edit submitted stages."
+verify = "Upload a supported CV and enter different daily budgets. Reopen the app and confirm earlier stages display the submitted data."
+covers = ["R1", "R3", "R4"]
+after = [1]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Gate cloud requests with user approval"
+description = "Read the configured API key in the local service and implement the reusable cloud opt-in and approval boundary."
+verify = "Use a provider test double to count outbound requests across approved, declined, revoked, and out-of-scope cases."
+covers = ["R3", "R4"]
+after = [1]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Analyze intake and ask focused follow-ups"
+description = "Analyze the saved CV and context through the approved cloud path and show focused questions about missing information."
+verify = "Drive stubbed analysis with missing context, a timeout, and an overlong question list. Verify recovery and the overall question limit."
+covers = ["R1", "R2", "R3", "R4"]
+after = [2, 3]
+hitl = false
+risk = "medium"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Review assumptions and finish intake"
+description = "Show remaining assumptions and let users correct them. Save the reviewed profile and expose it for direction comparison."
+verify = "Complete a session with unresolved assumptions at question ten, correct one, reopen, and verify the reviewed profile is restored."
+covers = ["R1", "R2", "R3"]
+after = [4]
+hitl = false
+risk = "medium"
